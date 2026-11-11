@@ -1,7 +1,5 @@
 package com.example;
 
-import java.util.ArrayList;
-
 import javafx.scene.image.Image;
 
 public class Pokemon {
@@ -151,7 +149,7 @@ public class Pokemon {
         attributes[17] = attributes[17].replace("\\n", "\n");
         int n = attributes[17].length();
         int i = 0;
-        int maxLineLenght = 75;
+        int maxLineLenght = 72;
         while (i < n) {
                 if ( i + maxLineLenght < attributes[17].length()) {
                     String sub = attributes[17].substring(i, i + maxLineLenght);
@@ -230,11 +228,6 @@ public class Pokemon {
                 break;
         }
 
-    }
-
-    private static String capitilizeFirstLetter(String s) {
-        s = s.replaceFirst(Character.toString(s.charAt(0)), Character.toString(Character.toUpperCase(s.charAt(0))));
-        return s;
     }
 
     private static int breakOnSpace(String s) {

@@ -1,7 +1,6 @@
 package com.example;
 
 import javafx.scene.image.Image;
-import javafx.scene.text.Text;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -9,26 +8,6 @@ import java.util.*;
 
 public class Pokedex {
     Random random = new Random();
-
-    private static Type Type = new Type("");
-    private static Type BugType = new Type("Bug");
-    private static Type DarkType = new Type("Dark");
-    private static Type DragonType = new Type("Dragon");
-    private static Type ElectricType = new Type("Electric");
-    private static Type FairyType = new Type("Fairy");
-    private static Type FightingType = new Type("Fighting");
-    private static Type FireType = new Type("Fire");
-    private static Type FlyingType = new Type("Flying");
-    private static Type GhostType = new Type("Ghost");
-    private static Type GrassType = new Type("Grass");
-    private static Type GroundType = new Type("Ground");
-    private static Type IceType = new Type("Ice");
-    private static Type NormalType = new Type("Normal");
-    private static Type PoisonType = new Type("Poison");
-    private static Type PsychicType = new Type("Psychic");
-    private static Type RockType = new Type("Rock");
-    private static Type SteelType = new Type("Steel");
-    private static Type WaterType = new Type("Water");
     
 static Pokemon bulbasaur = new Pokemon(1,"Bulbasaur");
 static Pokemon ivysaur = new Pokemon(2,"Ivysaur");
@@ -895,11 +874,6 @@ static Pokemon ogerpon_cornerstone_mask = new Pokemon(10275,"Cornerstone Mask Og
             enamorus_therian, tauros_paldea_combat_breed, tauros_paldea_blaze_breed, tauros_paldea_aqua_breed, wooper_paldea, ursaluna_bloodmoon, 
             ogerpon_wellspring_mask, ogerpon_hearthflame_mask, ogerpon_cornerstone_mask, terapagos
         };
-                         
-
-    Pokemon[] gen10Pokedex = {};
-
-    Pokemon[] testPokedex = {bulbasaur, ivysaur, venusaur};
 
         Pokedex() {
 
@@ -951,6 +925,28 @@ static Pokemon ogerpon_cornerstone_mask = new Pokemon(10275,"Cornerstone Mask Og
     public String getLowestStat(int index) {
         return pokedex[index].getLowestStat();
     }
+    public Pokemon getActivePokemon(int num) {
+        int index;
+        switch (num) {
+            case 1:
+                index = name_index1;
+                break;
+
+            case 2:
+                index = name_index2;
+                break;
+
+            case 3:
+                index = name_index3;
+                break;
+        
+            default:
+                System.out.println("invalid name index");
+                index = 0;
+                break;
+        }
+        return pokedex[index];
+    } 
 
     // method for sorting stats
     public ArrayList<String> sortedStats(LinkedHashMap<String, Integer> stats) {

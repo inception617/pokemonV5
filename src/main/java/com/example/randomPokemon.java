@@ -1,7 +1,6 @@
 package com.example;
 //version 5.5
 
-import java.util.List;
 import java.util.Scanner;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -261,15 +260,33 @@ public class randomPokemon extends Application{
                 VBox dexCoulmn2 = new VBox();
                 VBox dexCoulmn3 = new VBox();
 
-                dexCoulmn1.getChildren().add(new Text(pokedex.getName(pokedex.name_index1)));
-                dexCoulmn1.getChildren().add(new Text(pokedex.getPokedex()[pokedex.name_index1].getDexEntries()));
-                dexCoulmn2.getChildren().add(new Text(pokedex.getName(pokedex.name_index2)));
-                dexCoulmn2.getChildren().add(new Text(pokedex.getPokedex()[pokedex.name_index2].getDexEntries()));   
-                dexCoulmn3.getChildren().add(new Text(pokedex.getName(pokedex.name_index3)));
-                dexCoulmn3.getChildren().add(new Text(pokedex.getPokedex()[pokedex.name_index3].getDexEntries()));             
+                Text text1 = new Text(pokedex.getPokedex()[pokedex.name_index1].getDexEntries());
+                Text name1 = new Text(pokedex.getName(pokedex.name_index1));
+                name1.setFont(new Font(20));
+                dexCoulmn1.getChildren().add(name1);
+                dexCoulmn1.getChildren().add(text1);
+
+                Text text2 = new Text(pokedex.getPokedex()[pokedex.name_index2].getDexEntries());
+                Text name2 = new Text(pokedex.getName(pokedex.name_index2));
+                name2.setFont(new Font(20));
+                dexCoulmn2.getChildren().add(name2);
+                dexCoulmn2.getChildren().add(text2);  
+
+                Text text3 = new Text(pokedex.getPokedex()[pokedex.name_index3].getDexEntries());
+                Text name3 = new Text(pokedex.getName(pokedex.name_index3));
+                name3.setFont(new Font(20));
+                dexCoulmn3.getChildren().add(name3);
+                dexCoulmn3.getChildren().add(text3);             
 
                 dexHBox.getChildren().addAll(dexCoulmn1, dexCoulmn2, dexCoulmn3);
                 dexPane.getChildren().add(dexHBox);
+
+                dexPane.widthProperty().addListener((obs, oldVal, newVal) -> {
+                    Font font = new Font(newVal.doubleValue()/100);
+                    text1.setFont(font);
+                    text2.setFont(font);
+                    text3.setFont(font);
+                });
                 
                 Scene dexScene = new Scene(dexPane, 1280, 720);
                 dexStage.setTitle("Pokedex Entries");

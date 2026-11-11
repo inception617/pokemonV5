@@ -149,17 +149,17 @@ public class Pokemon {
         attributes[17] = attributes[17].replace("\\n", "\n");
         int n = attributes[17].length();
         int i = 0;
-        int maxLineLenght = 72;
+        int maxLineLenght = 80;
         while (i < n) {
-                if ( i + maxLineLenght < attributes[17].length()) {
+                if ( i + maxLineLenght < n) {
                     String sub = attributes[17].substring(i, i + maxLineLenght);
                     if (sub.contains("\n")) {
                         this.dexEntries += (sub.substring(0, sub.indexOf("\n")+1) + "\t");
                         i += sub.indexOf("\n") + 2;
                     }
                     else {
-                        String end = sub.substring(sub.length() - 10);
-                        int distanceToSpace = sub.length() - 10 + breakOnSpace(end);
+                        String end = sub.substring(sub.length() - 8);
+                        int distanceToSpace = sub.length() - 8 + breakOnSpace(end);
                         this.dexEntries += (sub.substring(0, distanceToSpace) + "\n");
                         i += distanceToSpace + 1;
                     }

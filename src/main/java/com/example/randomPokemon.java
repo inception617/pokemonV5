@@ -3,6 +3,7 @@ package com.example;
 
 import java.util.Scanner;
 import javafx.application.Application;
+import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.layout.Background;
@@ -13,10 +14,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.TextField;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
 import javafx.scene.text.Text;
@@ -46,7 +49,7 @@ public class randomPokemon extends Application{
     @Override 
     public void start(Stage primaryStage) {
         GridPane pane = new GridPane();
-        pane.setPadding(new Insets(15, 15, 15, 15));
+        pane.setPadding(new Insets(15));
         pane.setAlignment(Pos.TOP_CENTER );
         pane.hgapProperty().bind(pane.widthProperty().divide(50));
         pane.setBackground(new Background(new BackgroundFill(Color.color(1, 1, 1), null, null)));
@@ -71,7 +74,7 @@ public class randomPokemon extends Application{
         attributeBox1.setAlignment(Pos.CENTER);
         attributeBox1.getChildren().addAll(icon1, attribute1);
         column1.getChildren().add(attributeBox1);
-        column1.setAlignment(Pos.CENTER);
+        column1.setAlignment(Pos.TOP_CENTER);
 
         column2.getChildren().add(name2);
         icon2.setPreserveRatio(true);
@@ -79,7 +82,7 @@ public class randomPokemon extends Application{
         attributeBox2.setAlignment(Pos.CENTER);
         attributeBox2.getChildren().addAll(icon2, attribute2);
         column2.getChildren().add(attributeBox2);
-        column2.setAlignment(Pos.CENTER);
+        column2.setAlignment(Pos.TOP_CENTER);
 
         column3.getChildren().add(name3);
         icon3.setPreserveRatio(true);
@@ -87,7 +90,7 @@ public class randomPokemon extends Application{
         attributeBox3.setAlignment(Pos.CENTER);
         attributeBox3.getChildren().addAll(icon3, attribute3);
         column3.getChildren().add(attributeBox3);
-        column3.setAlignment(Pos.CENTER);
+        column3.setAlignment(Pos.TOP_CENTER);
 
         VBox buttonColumn1 = new VBox(10);
         VBox buttonColumn2 = new VBox(10);
@@ -172,7 +175,7 @@ public class randomPokemon extends Application{
         Button shinyButton = new Button("Shiny");
 
         // add the first column of buttons to the pane
-        buttonColumn1.getChildren().addAll(colorMenuButton, numberButton, genButton, japaneseNameButton, 
+        buttonColumn1.getChildren().addAll(numberButton, genButton, japaneseNameButton, 
             speciesButton, heightButton, weightButton, eggGroupsButton, shinyButton);
         
         Button againButton = new Button("Again");
@@ -186,11 +189,14 @@ public class randomPokemon extends Application{
         Button dexEntriesButton = new Button("Pokedex \nEntries");
 
         // add the second column of buttons to the pane
-        buttonColumn2.getChildren().addAll(againButton, highestStatButton, lowestStatButton, BSTButton, 
+        buttonColumn2.getChildren().addAll(highestStatButton, lowestStatButton, BSTButton, 
             abilitiesButton, lastMoveButton, colorButton, shapeButton, dexEntriesButton);
 
-
-        pane.addRow(0, column1, column2, column3, buttonColumn1, buttonColumn2);
+        pane.addRow(0, colorMenuButton, new Group(), new Button("Filter"), new Group(), againButton);
+        Region spacer = new Region();
+        spacer.setMinHeight(25);
+        pane.addRow(1, spacer);
+        pane.addRow(2, column1, column2, column3, buttonColumn1, buttonColumn2);
 
         EventHandler<ActionEvent> genEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
@@ -314,7 +320,6 @@ public class randomPokemon extends Application{
             }
         };
 
-        //second row button actions
         EventHandler<ActionEvent> speciesEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
                 reset();

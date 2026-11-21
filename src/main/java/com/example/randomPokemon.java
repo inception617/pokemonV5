@@ -1,6 +1,7 @@
 package com.example;
 //version 5.5
 
+import java.util.ArrayList;
 import java.util.Scanner;
 import javafx.application.Application;
 import javafx.scene.Group;
@@ -30,22 +31,6 @@ import javafx.event.EventHandler;
 public class randomPokemon extends Application{
     Pokedex pokedex = new Pokedex();
 
-    ImageView imageView1 = new ImageView();
-    ImageView imageView2 = new ImageView();
-    ImageView imageView3 = new ImageView();
-
-    Text name1 = new Text();
-    Text attribute1 = new Text();
-    ImageView icon1 = new ImageView();
-
-    Text name2 = new Text();
-    Text attribute2 = new Text();
-    ImageView icon2 = new ImageView();
-
-    Text name3 = new Text();
-    Text attribute3 = new Text();
-    ImageView icon3 = new ImageView();
-
     @Override 
     public void start(Stage primaryStage) {
         GridPane pane = new GridPane();
@@ -53,44 +38,56 @@ public class randomPokemon extends Application{
         pane.setAlignment(Pos.TOP_CENTER );
         pane.hgapProperty().bind(pane.widthProperty().divide(50));
         pane.setBackground(new Background(new BackgroundFill(Color.color(1, 1, 1), null, null)));
-        VBox column1 = new VBox(15);
-        VBox column2 = new VBox(15);
-        VBox column3 = new VBox(15);
 
-        imageView1.fitWidthProperty().bind(pane.widthProperty().divide(4.25));
-        imageView1.setPreserveRatio(true);
-        imageView2.fitWidthProperty().bind(pane.widthProperty().divide(4.25));
-        imageView2.setPreserveRatio(true);
-        imageView3.fitWidthProperty().bind(pane.widthProperty().divide(4.25));
-        imageView3.setPreserveRatio(true);
+        ArrayList<ImageView> images = new ArrayList<>();
+        images.add(new ImageView());
+        images.add(new ImageView());
+        images.add(new ImageView());
 
-        column1.getChildren().add(imageView1);
-        column2.getChildren().add(imageView2);
-        column3.getChildren().add(imageView3);
+        ArrayList<Text> names = new ArrayList<>();
+        names.add(new Text());
+        names.add(new Text());
+        names.add(new Text());
 
-        column1.getChildren().add(name1);
-        icon1.setPreserveRatio(true);
-        HBox attributeBox1 = new HBox(10);
-        attributeBox1.setAlignment(Pos.CENTER);
-        attributeBox1.getChildren().addAll(icon1, attribute1);
-        column1.getChildren().add(attributeBox1);
-        column1.setAlignment(Pos.TOP_CENTER);
+        ArrayList<Text> attributes = new ArrayList<>();
+        attributes.add(new Text());
+        attributes.add(new Text());
+        attributes.add(new Text());
 
-        column2.getChildren().add(name2);
-        icon2.setPreserveRatio(true);
-        HBox attributeBox2 = new HBox(10);
-        attributeBox2.setAlignment(Pos.CENTER);
-        attributeBox2.getChildren().addAll(icon2, attribute2);
-        column2.getChildren().add(attributeBox2);
-        column2.setAlignment(Pos.TOP_CENTER);
+        ArrayList<ImageView> icons = new ArrayList<>();
+        icons.add(new ImageView());
+        icons.add(new ImageView());
+        icons.add(new ImageView());
+        
+        ArrayList<VBox> columns = new ArrayList<>();
+        columns.add(new VBox(15));
+        columns.add(new VBox(15));
+        columns.add(new VBox(15));
 
-        column3.getChildren().add(name3);
-        icon3.setPreserveRatio(true);
-        HBox attributeBox3 = new HBox(10);
-        attributeBox3.setAlignment(Pos.CENTER);
-        attributeBox3.getChildren().addAll(icon3, attribute3);
-        column3.getChildren().add(attributeBox3);
-        column3.setAlignment(Pos.TOP_CENTER);
+        ArrayList<HBox> attributeBoxes = new ArrayList<>();
+        attributeBoxes.add(new HBox(10));
+        attributeBoxes.add(new HBox(10));
+        attributeBoxes.add(new HBox(10));
+
+        for (ImageView image : images) {
+            image.fitWidthProperty().bind(pane.widthProperty().divide(4.25));
+            image.setPreserveRatio(true);
+        }
+
+        for (int i = 0; i < attributeBoxes.size(); i++) {
+            attributeBoxes.get(i).setAlignment(Pos.CENTER);
+            attributeBoxes.get(i).getChildren().addAll(icons.get(i), attributes.get(i));
+        }
+
+        for (int i = 0; i < columns.size(); i++) {
+            VBox column = columns.get(i);
+            column.getChildren().add(images.get(i));
+            column.getChildren().add(names.get(i));
+            icons.get(i).setPreserveRatio(true);
+            column.getChildren().add(attributeBoxes.get(i));
+            column.setAlignment(Pos.TOP_CENTER);
+            
+        }
 
         VBox buttonColumn1 = new VBox(10);
         VBox buttonColumn2 = new VBox(10);
@@ -108,7 +105,7 @@ public class randomPokemon extends Application{
             int b = input.nextInt();
             input.close();
             pane.setBackground(new Background(new BackgroundFill(Color.color(r/255.0, g/255.0, b/255.0), null, null)));
-            updateFontColor(pane, name1, name2, name3, attribute1, attribute2, attribute3);
+            updateFontColor(pane, names, attributes);
             });
 
         // create menu items with the primary colors from all mainline series games
@@ -160,11 +157,15 @@ public class randomPokemon extends Application{
             Color backgroundColor = Color.web("#" + gameColor[1]);
             gameColorItem.setOnAction(e -> {
                 pane.setBackground(new Background(new BackgroundFill(backgroundColor, null, null)));
-                updateFontColor(pane, name1, name2, name3, attribute1, attribute2, attribute3);
+                updateFontColor(pane, names, attributes);
             });
             colorMenuButton.getItems().add(gameColorItem);
         }
         colorMenuButton.getItems().add(customItem);
+
+        Button filterButton = new Button("Filter");
+        Button againButton = new Button("Again");
+
         Button numberButton = new Button("Number");
         Button genButton = new Button("Generation");
         Button japaneseNameButton = new Button("Japanese \nName");
@@ -178,7 +179,6 @@ public class randomPokemon extends Application{
         buttonColumn1.getChildren().addAll(numberButton, genButton, japaneseNameButton, 
             speciesButton, heightButton, weightButton, eggGroupsButton, shinyButton);
         
-        Button againButton = new Button("Again");
         Button highestStatButton = new Button("Highest \nStat");
         Button lowestStatButton = new Button("Lowest \nStat");
         Button BSTButton = new Button("BST");
@@ -192,86 +192,76 @@ public class randomPokemon extends Application{
         buttonColumn2.getChildren().addAll(highestStatButton, lowestStatButton, BSTButton, 
             abilitiesButton, lastMoveButton, colorButton, shapeButton, dexEntriesButton);
 
-        pane.addRow(0, colorMenuButton, new Group(), new Button("Filter"), new Group(), againButton);
+        pane.addRow(0, colorMenuButton, new Group(), filterButton, new Group(), againButton);
         Region spacer = new Region();
         spacer.setMinHeight(25);
         pane.addRow(1, spacer);
-        pane.addRow(2, column1, column2, column3, buttonColumn1, buttonColumn2);
+        pane.addRow(2, columns.get(0), columns.get(1), columns.get(2), buttonColumn1, buttonColumn2);
 
         EventHandler<ActionEvent> genEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(String.valueOf(pokedex.getActivePokemon(1).getGen()));
-                attribute2.setText(String.valueOf(pokedex.getActivePokemon(2).getGen()));
-                attribute3.setText(String.valueOf(pokedex.getActivePokemon(3).getGen()));              
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(String.valueOf(pokedex.getActivePokemon(i + 1).getGen()));
+                }
             }
         };
         EventHandler<ActionEvent> heightEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(pokedex.getActivePokemon(1).getHeight());
-                attribute2.setText(pokedex.getActivePokemon(2).getHeight());
-                attribute3.setText(pokedex.getActivePokemon(3).getHeight());
-                
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(pokedex.getActivePokemon(i + 1).getHeight());
+                }
             }
         };
         EventHandler<ActionEvent> weightEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(pokedex.getActivePokemon(1).getWeight());
-                attribute2.setText(pokedex.getActivePokemon(2).getWeight());
-                attribute3.setText(pokedex.getActivePokemon(3).getWeight());        
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(pokedex.getActivePokemon(i + 1).getWeight());
+                }
             }
         };
         EventHandler<ActionEvent> eggGroupsEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                String string1 = pokedex.getActivePokemon(1).getEggGroups()[0];
-                String string2 = pokedex.getActivePokemon(2).getEggGroups()[0];
-                String string3 = pokedex.getActivePokemon(3).getEggGroups()[0];
-
-                if (pokedex.getActivePokemon(1).getEggGroups().length > 1) {
-                    string1 += ", " + (pokedex.getActivePokemon(1).getEggGroups()[1]);
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    String[] eggGroups = pokedex.getActivePokemon(i + 1).getEggGroups();
+                    String text = eggGroups[0];
+                    if (eggGroups.length > 1) {
+                        text += ", " + eggGroups[1];
+                    }
+                    attributes.get(i).setText(text);
                 }
-                if (pokedex.getActivePokemon(2).getEggGroups().length > 1) {
-                    string2 += ", " + (pokedex.getActivePokemon(2).getEggGroups()[1]);
-                }
-                if (pokedex.getActivePokemon(3).getEggGroups().length > 1) {
-                    string3 += ", " + (pokedex.getActivePokemon(3).getEggGroups()[1]);
-                }
-
-                attribute1.setText(string1);
-                attribute2.setText(string2);
-                attribute3.setText(string3);
             }
         };
         EventHandler<ActionEvent> numberEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(String.valueOf(pokedex.getActivePokemon(1).getNumber()));
-                attribute2.setText(String.valueOf(pokedex.getActivePokemon(2).getNumber()));
-                attribute3.setText(String.valueOf(pokedex.getActivePokemon(3).getNumber()));
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(String.valueOf(pokedex.getActivePokemon(i + 1).getNumber()));
+                }
             }
         };
         EventHandler<ActionEvent> japaneseNameEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(pokedex.getActivePokemon(1).getJapaneseName());
-                attribute2.setText(pokedex.getActivePokemon(2).getJapaneseName());
-                attribute3.setText(pokedex.getActivePokemon(3).getJapaneseName());              
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(pokedex.getActivePokemon(i + 1).getJapaneseName());
+                }
             }
         };
         EventHandler<ActionEvent> shinyEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                imageView1.setImage(pokedex.getActivePokemon(1).getShinyImage());
-                imageView2.setImage(pokedex.getActivePokemon(2).getShinyImage());
-                imageView3.setImage(pokedex.getActivePokemon(3).getShinyImage());    
+                reset(images, attributes, icons);
+                for (int i = 0; i < images.size(); i++) {
+                    images.get(i).setImage(pokedex.getActivePokemon(i + 1).getShinyImage());
+                }
             }
         };
         EventHandler<ActionEvent> dexEntriesEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
+                reset(images, attributes, icons);
                 Stage dexStage = new Stage();
                 Pane dexPane = new Pane();
                 dexPane.setPrefWidth(pane.widthProperty().doubleValue());
@@ -298,9 +288,9 @@ public class randomPokemon extends Application{
 
                 dexPane.widthProperty().addListener((obs, oldVal, newVal) -> {
                     Font font = new Font(newVal.doubleValue()/115);
-                    dexEntries[0].setFont(font);
-                    dexEntries[1].setFont(font);
-                    dexEntries[2].setFont(font);
+                    for (Text dexEntry : dexEntries) {
+                        dexEntry.setFont(font);
+                    }
                 });
                 
                 Scene dexScene = new Scene(dexPane);
@@ -312,97 +302,82 @@ public class randomPokemon extends Application{
         EventHandler<ActionEvent> againEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
                 pokedex.again();
-                reset();
+                reset(images, attributes, icons);
 
-                name1.setText(pokedex.getActivePokemon(1).getName());
-                name2.setText(pokedex.getActivePokemon(2).getName());
-                name3.setText(pokedex.getActivePokemon(3).getName());
+                for (int i = 0; i < names.size(); i++) {
+                    names.get(i).setText(pokedex.getActivePokemon(i + 1).getName());
+                }
             }
         };
 
         EventHandler<ActionEvent> speciesEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(pokedex.getActivePokemon(1).getSpecies());
-                attribute2.setText(pokedex.getActivePokemon(2).getSpecies());
-                attribute3.setText(pokedex.getActivePokemon(3).getSpecies());             
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(pokedex.getActivePokemon(i + 1).getSpecies());
+                }
             }
         };
         EventHandler<ActionEvent> highestStatEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(pokedex.getActivePokemon(1).getHighestStat());
-                attribute2.setText(pokedex.getActivePokemon(2).getHighestStat());
-                attribute3.setText(pokedex.getActivePokemon(3).getHighestStat());           
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(pokedex.getActivePokemon(i + 1).getHighestStat());
+                }
             }
         };
         EventHandler<ActionEvent> lowestStatEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(pokedex.getActivePokemon(1).getLowestStat());
-                attribute2.setText(pokedex.getActivePokemon(2).getLowestStat());
-                attribute3.setText(pokedex.getActivePokemon(3).getLowestStat());              
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(pokedex.getActivePokemon(i + 1).getLowestStat());
+                }
             }
         };
         EventHandler<ActionEvent> BSTEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(String.valueOf(pokedex.getActivePokemon(1).getBST()));
-                attribute2.setText(String.valueOf(pokedex.getActivePokemon(2).getBST()));
-                attribute3.setText(String.valueOf(pokedex.getActivePokemon(3).getBST()));           
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(String.valueOf(pokedex.getActivePokemon(i + 1).getBST()));
+                }
             }
         };
         EventHandler<ActionEvent> abilitiesEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                String string1 = "";
-                String string2 = "";
-                String string3 = "";
-                
-                for (String ability : pokedex.getActivePokemon(1).getAbilities()) {
-                    string1 += ability + "\n";
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    String text = "";
+                    for (String ability : pokedex.getActivePokemon(i + 1).getAbilities()) {
+                        text += ability + "\n";
+                    }
+                    attributes.get(i).setText(text);
                 }
-                for (String ability : pokedex.getActivePokemon(2).getAbilities()) {
-                    string2 += ability + "\n";
-                }
-                for (String ability : pokedex.getActivePokemon(3).getAbilities()) {
-                    string3 += ability + "\n";
-                }
-
-                attribute1.setText(string1);
-                attribute2.setText(string2);
-                attribute3.setText(string3);
             }
         };
         EventHandler<ActionEvent> lastMoveEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(pokedex.getActivePokemon(1).getLastMove());
-                attribute2.setText(pokedex.getActivePokemon(2).getLastMove());
-                attribute3.setText(pokedex.getActivePokemon(3).getLastMove());              
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(pokedex.getActivePokemon(i + 1).getLastMove());
+                }
             }
         };
         EventHandler<ActionEvent> colorEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(pokedex.getActivePokemon(1).getColor());
-                attribute2.setText(pokedex.getActivePokemon(2).getColor());
-                attribute3.setText(pokedex.getActivePokemon(3).getColor());              
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(pokedex.getActivePokemon(i + 1).getColor());
+                }
             }
         };
         EventHandler<ActionEvent> shapeEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
-                reset();
-                attribute1.setText(pokedex.getActivePokemon(1).getShape());
-                attribute2.setText(pokedex.getActivePokemon(2).getShape());
-                attribute3.setText(pokedex.getActivePokemon(3).getShape()); 
-                
-                icon1.setImage(pokedex.getActivePokemon(1).getShapeIcon());
-                icon2.setImage(pokedex.getActivePokemon(2).getShapeIcon());
-                icon3.setImage(pokedex.getActivePokemon(3).getShapeIcon());
-                icon1.setFitWidth(pane.widthProperty().getValue() / 35);
-                icon2.setFitWidth(pane.widthProperty().getValue() / 35);
-                icon3.setFitWidth(pane.widthProperty().getValue() / 35);
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(pokedex.getActivePokemon(i + 1).getShape());
+                    icons.get(i).setImage(pokedex.getActivePokemon(i + 1).getShapeIcon());
+                    icons.get(i).setFitWidth(pane.widthProperty().getValue() / 35);
+                }
             }
         };
 
@@ -442,26 +417,27 @@ public class randomPokemon extends Application{
             abilitiesButton,
             lastMoveButton,
             colorButton,
-            shapeButton
+            shapeButton,
+            filterButton
         };
 
         //dynamically change the sizes of the buttons and text based on the size of the window
             pane.widthProperty().addListener((obs, oldVal, newVal) -> {
                 Font buttonFont = new Font(newVal.doubleValue()/72);
                 Font labelFont = new Font(newVal.doubleValue()/45);
-                double width = newVal.doubleValue()/7;
+                double width = newVal.doubleValue()/8;
                 double height = newVal.doubleValue()/21;
-
 
                 colorMenuButton.setFont(buttonFont);
                 colorMenuButton.setPrefWidth(width);
+                colorMenuButton.setPrefHeight(height);
 
-                name1.setFont(labelFont);
-                name2.setFont(labelFont);
-                name3.setFont(labelFont);
-                attribute1.setFont(labelFont);
-                attribute2.setFont(labelFont);
-                attribute3.setFont(labelFont);
+                for (Text name : names) {
+                    name.setFont(labelFont);
+                }
+                for (Text attribute : attributes) {
+                    attribute.setFont(labelFont);
+                }
 
                 for (Button button : buttons) {
                     button.setPrefWidth(width);
@@ -484,7 +460,7 @@ public class randomPokemon extends Application{
     }
 
     // change the color of the font depending on whether the background is light or dark
-    public void updateFontColor(Pane pane, Text name1, Text name2, Text name3, Text attribute1, Text attribute2, Text attribute3) {
+    public void updateFontColor(Pane pane, ArrayList<Text> names, ArrayList<Text> attributes) {
         Color textColor;
         Paint paint = pane.getBackground().getFills().get(0).getFill();
         double rgb = ((Color) paint).getRed() + ((Color) paint).getGreen() +((Color) paint).getBlue();
@@ -494,29 +470,29 @@ public class randomPokemon extends Application{
         else {
             textColor = Color.BLACK;
         }
-        name1.setFill(textColor);
-        name2.setFill(textColor);
-        name3.setFill(textColor);
-        attribute1.setFill(textColor);
-        attribute2.setFill(textColor);
-        attribute3.setFill(textColor);
+        for (Text name : names) {
+            name.setFill(textColor);
+        }
+        for (Text attribute : attributes) {
+            attribute.setFill(textColor);
+        }
+
     }
 
-    public void reset() {
-        imageView1.setImage(pokedex.getActivePokemon(1).getNormalImage());
-        imageView2.setImage(pokedex.getActivePokemon(2).getNormalImage()); 
-        imageView3.setImage(pokedex.getActivePokemon(3).getNormalImage());
+    public void reset(ArrayList<ImageView> images, ArrayList<Text> attributes, ArrayList<ImageView> icons) {
+        for (int i = 0; i < images.size(); i++) {
+            images.get(i).setImage(pokedex.getActivePokemon(i + 1).getNormalImage());
+        }
 
-        attribute1.setText(null);
-        attribute2.setText(null);
-        attribute3.setText(null);
+        for (int i = 0; i < attributes.size(); i++) {
+            attributes.get(i).setText(null);
+        }
 
-        icon1.setImage(null);
-        icon2.setImage(null);
-        icon3.setImage(null);
-        icon1.setFitWidth(0);
-        icon2.setFitWidth(0);
-        icon3.setFitWidth(0);
+        for (int i = 0; i < icons.size(); i++) {
+            icons.get(i).setImage(null);
+            icons.get(i).setFitWidth(0);
+        }
+
     }
 
     public static void main(String[] args) {

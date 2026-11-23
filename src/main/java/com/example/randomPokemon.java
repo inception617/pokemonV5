@@ -18,6 +18,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
@@ -197,7 +198,79 @@ public class randomPokemon extends Application{
         spacer.setMinHeight(25);
         pane.addRow(1, spacer);
         pane.addRow(2, columns.get(0), columns.get(1), columns.get(2), buttonColumn1, buttonColumn2);
+        
+        EventHandler<ActionEvent> filterEvent = new EventHandler<ActionEvent>() {
+            public void handle(ActionEvent e) {
+                reset(images, attributes, icons);
+                Stage filterStage = new Stage();
+                GridPane filterPane = new GridPane();
+                filterPane.setPrefWidth(pane.widthProperty().doubleValue());
+                filterPane.setPrefHeight(pane.heightProperty().doubleValue());
 
+                ArrayList<VBox> filterColumns = new ArrayList<>();
+                // add an VBox for each attribute that can be filtered
+                for (int i = 0; i < 16; i++) {
+                    filterColumns.add(new VBox(10));
+                }
+
+                // id filters: filter pokemon ids to only show default or special forms
+                Text idText = new Text("ID");
+                CheckBox idDefault = new CheckBox("Default\nform");
+                CheckBox idSpecial = new CheckBox("Special\nform");
+                filterColumns.get(0).getChildren().addAll(idText, idDefault, idSpecial);
+
+                // number filters: filters the pokedex numbers to be between min and max values
+                Text numText = new Text("Number");
+                Text numMinText = new Text("Min");
+                TextField numMin = new TextField("0");
+                Text numMaxText = new Text("Max");
+                TextField numMax = new TextField("1030");
+                filterColumns.get(1).getChildren().addAll(numText, numMinText, numMin, numMaxText, numMax);
+
+                // gen filters: allows the user to specify what gen(s) the pokemon are in
+                Text genText = new Text("Generation");
+                CheckBox gen1 = new CheckBox("Gen 1");
+                CheckBox gen2 = new CheckBox("Gen 2");
+                CheckBox gen3 = new CheckBox("Gen 3");
+                CheckBox gen4 = new CheckBox("Gen 4");
+                CheckBox gen5 = new CheckBox("Gen 5");
+                CheckBox gen6 = new CheckBox("Gen 6");
+                CheckBox gen7 = new CheckBox("Gen 7");
+                CheckBox gen8 = new CheckBox("Gen 8");
+                CheckBox gen9 = new CheckBox("Gen 9");
+                filterColumns.get(2).getChildren().addAll(
+                    genText, gen1, gen2, gen3, gen4, gen5, gen6, gen7, gen8, gen9
+                );
+
+                // name filters: filter the baginning and/or end of a name to include a substring
+                Text nameText = new Text("Name");
+                Text namePreficText = new Text("Sarts with");
+                TextField namePrefix = new TextField();
+                Text nameSuffixText = new Text("Ends with");
+                TextField nameSuffix = new TextField();
+                filterColumns.get(3).getChildren().addAll(nameText, namePreficText, namePrefix, nameSuffixText, nameSuffix);
+
+                for (int i = 0; i < filterColumns.size(); i++) {
+                    filterPane.addColumn(i, filterColumns.get(i));
+                }
+
+                filterPane.widthProperty().addListener((obs, oldVal, newVal) -> {
+                    Font font = new Font(newVal.doubleValue()/115);
+                    double textboxMaxWidth = newVal.doubleValue()/25;
+
+                    numMin.setMaxWidth(textboxMaxWidth);
+                    numMax.setMaxWidth(textboxMaxWidth);
+                    namePrefix.setMaxWidth(textboxMaxWidth);
+                    nameSuffix.setMaxWidth(textboxMaxWidth);
+
+                });
+                
+                Scene dexScene = new Scene(filterPane);
+                filterStage.setTitle("Filters");
+                filterStage.setScene(dexScene);
+                filterStage.show();
+            }
+        };
         EventHandler<ActionEvent> genEvent = new EventHandler<ActionEvent>() {
             public void handle(ActionEvent e) {
                 reset(images, attributes, icons);
@@ -381,7 +454,7 @@ public class randomPokemon extends Application{
             }
         };
 
-
+        filterButton.setOnAction(filterEvent);
         heightButton.setOnAction(heightEvent);
         weightButton.setOnAction(weightEvent);
         numberButton.setOnAction(numberEvent);

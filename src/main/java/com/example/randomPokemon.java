@@ -204,6 +204,8 @@ public class randomPokemon extends Application{
                 reset(images, attributes, icons);
                 Stage filterStage = new Stage();
                 GridPane filterPane = new GridPane();
+                filterPane.hgapProperty().bind(filterPane.widthProperty().divide(100));
+                filterPane.setPadding(new Insets(15));
                 filterPane.setPrefWidth(pane.widthProperty().doubleValue());
                 filterPane.setPrefHeight(pane.heightProperty().doubleValue());
 
@@ -239,10 +241,9 @@ public class randomPokemon extends Application{
                 CheckBox gen8 = new CheckBox("Gen 8");
                 CheckBox gen9 = new CheckBox("Gen 9");
                 filterColumns.get(2).getChildren().addAll(
-                    genText, gen1, gen2, gen3, gen4, gen5, gen6, gen7, gen8, gen9
-                );
+                    genText, gen1, gen2, gen3, gen4, gen5, gen6, gen7, gen8, gen9);
 
-                // name filters: filter the baginning and/or end of a name to include a substring
+                // name filters: filter the beginning and/or end of a name to include a substring
                 Text nameText = new Text("Name");
                 Text namePreficText = new Text("Sarts with");
                 TextField namePrefix = new TextField();
@@ -250,18 +251,62 @@ public class randomPokemon extends Application{
                 TextField nameSuffix = new TextField();
                 filterColumns.get(3).getChildren().addAll(nameText, namePreficText, namePrefix, nameSuffixText, nameSuffix);
 
+                // Japanese name filters: filter the beginning and/or end of a name to include a substring
+                Text JapaneseNameText = new Text("Japanese Name");
+                Text JapaneseNamePreficText = new Text("Sarts with");
+                TextField JapaneseNamePrefix = new TextField();
+                Text JapaneseNameSuffixText = new Text("Ends with");
+                TextField JapaneseNameSuffix = new TextField();
+                filterColumns.get(4).getChildren().addAll(
+                    JapaneseNameText, JapaneseNamePreficText, JapaneseNamePrefix, JapaneseNameSuffixText, JapaneseNameSuffix);
+
+                // species filters: filter the baginning and/or end of a species to include a substring
+                Text speciesText = new Text("Species");
+                Text speciesPreficText = new Text("Sarts with");
+                TextField speciesPrefix = new TextField();
+                Text speciesSuffixText = new Text("Ends with");
+                TextField speciesSuffix = new TextField();
+                filterColumns.get(5).getChildren().addAll(
+                    speciesText, speciesPreficText, speciesPrefix, speciesSuffixText, speciesSuffix);
+
+                // highest stat filters: allows the user to specify what the pokemon's highest stat is
+                Text highestStatText = new Text("highest Stat");
+                CheckBox highestStat1 = new CheckBox("HP");
+                CheckBox highestStat2 = new CheckBox("Attack");
+                CheckBox highestStat3 = new CheckBox("Defense");
+                CheckBox highestStat4 = new CheckBox("Special Attack");
+                CheckBox highestStat5 = new CheckBox("Special Defense");
+                CheckBox highestStat6 = new CheckBox("Speed");
+                filterColumns.get(6).getChildren().addAll(
+                    highestStatText, highestStat1, highestStat2, highestStat3, highestStat4, highestStat5, highestStat6);
+
+                // lowest stat filters: allows the user to specify what the pokemon's lowest stat is
+                Text lowestStatText = new Text("lowest Stat");
+                CheckBox lowestStat1 = new CheckBox("HP");
+                CheckBox lowestStat2 = new CheckBox("Attack");
+                CheckBox lowestStat3 = new CheckBox("Defense");
+                CheckBox lowestStat4 = new CheckBox("Special Attack");
+                CheckBox lowestStat5 = new CheckBox("Special Defense");
+                CheckBox lowestStat6 = new CheckBox("Speed");
+                filterColumns.get(7).getChildren().addAll(
+                    lowestStatText, lowestStat1, lowestStat2, lowestStat3, lowestStat4, lowestStat5, lowestStat6);
+
                 for (int i = 0; i < filterColumns.size(); i++) {
                     filterPane.addColumn(i, filterColumns.get(i));
                 }
 
                 filterPane.widthProperty().addListener((obs, oldVal, newVal) -> {
                     Font font = new Font(newVal.doubleValue()/115);
-                    double textboxMaxWidth = newVal.doubleValue()/25;
+                    double textboxMaxWidth = newVal.doubleValue()/22;
 
                     numMin.setMaxWidth(textboxMaxWidth);
                     numMax.setMaxWidth(textboxMaxWidth);
                     namePrefix.setMaxWidth(textboxMaxWidth);
                     nameSuffix.setMaxWidth(textboxMaxWidth);
+                    JapaneseNamePrefix.setMaxWidth(textboxMaxWidth);
+                    JapaneseNameSuffix.setMaxWidth(textboxMaxWidth);
+                    speciesPrefix.setMaxWidth(textboxMaxWidth);
+                    speciesSuffix.setMaxWidth(textboxMaxWidth);
 
                 });
                 

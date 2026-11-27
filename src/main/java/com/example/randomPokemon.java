@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import javafx.application.Application;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.layout.Background;
@@ -252,7 +253,7 @@ public class randomPokemon extends Application{
                 filterColumns.get(3).getChildren().addAll(nameText, namepreixText, namePrefix, nameSuffixText, nameSuffix);
 
                 // Japanese name filters: filter the beginning and/or end of a name to include a substring
-                Text JapaneseNameText = new Text("Japanese Name\n");
+                Text JapaneseNameText = new Text("Japanese\nName");
                 Text JapaneseNamepreixText = new Text("Sarts with");
                 TextField JapaneseNamePrefix = new TextField();
                 Text JapaneseNameSuffixText = new Text("Ends with");
@@ -270,7 +271,7 @@ public class randomPokemon extends Application{
                     speciesText, speciespreixText, speciesPrefix, speciesSuffixText, speciesSuffix);
 
                 // highest stat filters: allows the user to specify what the pokemon's highest stat is
-                Text highestStatText = new Text("highest Stat\n");
+                Text highestStatText = new Text("Highest Stat\n");
                 CheckBox highestStat1 = new CheckBox("HP");
                 CheckBox highestStat2 = new CheckBox("Attack");
                 CheckBox highestStat3 = new CheckBox("Defense");
@@ -281,7 +282,7 @@ public class randomPokemon extends Application{
                     highestStatText, highestStat1, highestStat2, highestStat3, highestStat4, highestStat5, highestStat6);
 
                 // lowest stat filters: allows the user to specify what the pokemon's lowest stat is
-                Text lowestStatText = new Text("lowest Stat\n");
+                Text lowestStatText = new Text("Lowest Stat\n");
                 CheckBox lowestStat1 = new CheckBox("HP");
                 CheckBox lowestStat2 = new CheckBox("Attack");
                 CheckBox lowestStat3 = new CheckBox("Defense");
@@ -309,7 +310,7 @@ public class randomPokemon extends Application{
                     abliityText, abliitypreixText, abliityPrefix, abliitySuffixText, abliitySuffix);
 
                 // last move filters: filter the beginning and/or end of the last move to include a substring
-                Text lastMoveText = new Text("Last\nLevel Up Move");
+                Text lastMoveText = new Text("Last Level\nUp Move");
                 Text lastMovepreixText = new Text("Sarts with");
                 TextField lastMovePrefix = new TextField();
                 Text lastMoveSuffixText = new Text("Ends with");
@@ -319,7 +320,7 @@ public class randomPokemon extends Application{
 
                 // color filters: allows the user to specify what the pokemon's color is
                 Text colorText = new Text("Color\n");
-                CheckBox black = new CheckBox("Balck");
+                CheckBox black = new CheckBox("Black");
                 CheckBox blue = new CheckBox("Blue");
                 CheckBox brown = new CheckBox("Brown");
                 CheckBox gray = new CheckBox("Gray");
@@ -332,28 +333,73 @@ public class randomPokemon extends Application{
                 filterColumns.get(11).getChildren().addAll(
                     colorText, black, blue, brown, gray, green, pink, purple, red, white, yellow);
 
+                // shape filters: allows the user to specify what the pokemon's shape is
+                Text shapeText = new Text("Shape\n");
+                CheckBox ball = new CheckBox("Ball");
+                CheckBox squiggle = new CheckBox("Squiggle");
+                CheckBox fish = new CheckBox("Fish");
+                CheckBox arms = new CheckBox("Arms");
+                CheckBox blob = new CheckBox("Blob");
+                CheckBox upright = new CheckBox("Upright");
+                CheckBox legs = new CheckBox("Legs");
+                CheckBox quadruped = new CheckBox("Quadruped");
+                CheckBox wings = new CheckBox("Wings");
+                CheckBox tentacles = new CheckBox("Tentacles");
+                CheckBox heads = new CheckBox("Heads");
+                CheckBox humanoid = new CheckBox("Humanoid");
+                CheckBox bug_wings = new CheckBox("Bug-wings");
+                CheckBox armor = new CheckBox("Armor");
+                filterColumns.get(12).getChildren().addAll(
+                    shapeText, ball, squiggle, fish, arms, blob, upright, legs, quadruped, wings, tentacles, heads, humanoid, bug_wings, armor);
+
+                // egg group filters: allows the user to specify what one of the pokemon's egg group is
+                Text eggGroupText = new Text("Egg Group\n");
+                CheckBox monster = new CheckBox("Monster");
+                CheckBox water1 = new CheckBox("Water 1");
+                CheckBox bug = new CheckBox("Bug");
+                CheckBox flying = new CheckBox("Flying");
+                CheckBox ground = new CheckBox("Ground");
+                CheckBox fairy = new CheckBox("Fairy");
+                CheckBox plant = new CheckBox("Plant");
+                CheckBox humanshape = new CheckBox("Humanshape");
+                CheckBox water3 = new CheckBox("Water 3");
+                CheckBox mineral = new CheckBox("Mineral");
+                CheckBox indeterminate = new CheckBox("Indeterminate");
+                CheckBox water2 = new CheckBox("Water 2");
+                CheckBox ditto = new CheckBox("Ditto");
+                CheckBox dragon = new CheckBox("Dragon");
+                CheckBox no_eggs = new CheckBox("No-eggs");
+                filterColumns.get(13).getChildren().addAll(
+                    eggGroupText, monster, water1, bug, flying, ground, fairy, plant, humanshape, water3, mineral, indeterminate, water2, ditto, dragon, no_eggs);
+
+                // dex entry filters: filter based on the number of pokedx entries
+                Text dexEntriesText = new Text("Number of\n Dex Entries");
+                Text dexEntriesMinText = new Text("Min");
+                TextField dexEntriesMin = new TextField("0");
+                Text dexEntriesMaxText = new Text("Max");
+                TextField dexEntriesMax = new TextField("30");
+                filterColumns.get(14).getChildren().addAll(dexEntriesText, dexEntriesMinText, dexEntriesMin, dexEntriesMaxText, dexEntriesMax);
+
                 for (int i = 0; i < filterColumns.size(); i++) {
                     filterPane.addColumn(i, filterColumns.get(i));
                 }
 
                 filterPane.widthProperty().addListener((obs, oldVal, newVal) -> {
-                    Font font = new Font(newVal.doubleValue()/115);
-                    double textboxMaxWidth = newVal.doubleValue()/22;
+                    Font font = new Font(newVal.doubleValue()/100);
+                    double textboxMaxWidth = newVal.doubleValue()/20;
 
-                    numMin.setMaxWidth(textboxMaxWidth);
-                    numMax.setMaxWidth(textboxMaxWidth);
-                    namePrefix.setMaxWidth(textboxMaxWidth);
-                    nameSuffix.setMaxWidth(textboxMaxWidth);
-                    JapaneseNamePrefix.setMaxWidth(textboxMaxWidth);
-                    JapaneseNameSuffix.setMaxWidth(textboxMaxWidth);
-                    speciesPrefix.setMaxWidth(textboxMaxWidth);
-                    speciesSuffix.setMaxWidth(textboxMaxWidth);
-                    BSTMin.setMaxWidth(textboxMaxWidth);
-                    BSTMax.setMaxWidth(textboxMaxWidth);
-                    abliityPrefix.setMaxWidth(textboxMaxWidth);
-                    abliitySuffix.setMaxWidth(textboxMaxWidth);
-                    lastMovePrefix.setMaxWidth(textboxMaxWidth);
-                    lastMoveSuffix.setMaxWidth(textboxMaxWidth);
+                    for (VBox filterColumn : filterColumns) {
+                        for (Node filterControl : filterColumn.getChildren()) {
+                            if (filterControl instanceof Text text) {
+                                text.setFont(font);
+                            } else if (filterControl instanceof CheckBox checkBox) {
+                                checkBox.setFont(font);
+                            } else if (filterControl instanceof TextField textField) {
+                                textField.setFont(font);
+                                textField.setMaxWidth(textboxMaxWidth);
+                            }
+                        }
+                    }
 
                 });
                 

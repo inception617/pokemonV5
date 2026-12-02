@@ -440,7 +440,7 @@ public class randomPokemon extends Application{
                     String[] eggGroups = pokedex.getActivePokemon(i + 1).getEggGroups();
                     String text = eggGroups[0];
                     if (eggGroups.length > 1) {
-                        text += ", " + eggGroups[1];
+                        text += "\n" + eggGroups[1].trim();
                     }
                     attributes.get(i).setText(text);
                 }
@@ -559,7 +559,7 @@ public class randomPokemon extends Application{
                 for (int i = 0; i < attributes.size(); i++) {
                     String text = "";
                     for (String ability : pokedex.getActivePokemon(i + 1).getAbilities()) {
-                        text += ability + "\n";
+                        text += ability.trim() + "\n";
                     }
                     attributes.get(i).setText(text);
                 }

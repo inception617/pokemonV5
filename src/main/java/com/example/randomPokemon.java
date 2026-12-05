@@ -168,6 +168,7 @@ public class randomPokemon extends Application{
         Button filterButton = new Button("Filter");
         Button againButton = new Button("Again");
 
+        Button primaryTypeButton= new Button("Primary \nType");
         Button numberButton = new Button("Number");
         Button genButton = new Button("Generation");
         Button japaneseNameButton = new Button("Japanese \nName");
@@ -178,9 +179,10 @@ public class randomPokemon extends Application{
         Button shinyButton = new Button("Shiny");
 
         // add the first column of buttons to the pane
-        buttonColumn1.getChildren().addAll(numberButton, genButton, japaneseNameButton, 
+        buttonColumn1.getChildren().addAll(primaryTypeButton, numberButton, genButton, japaneseNameButton, 
             speciesButton, heightButton, weightButton, eggGroupsButton, shinyButton);
         
+        Button secondaryTypeButton= new Button("Secondary \nType");
         Button highestStatButton = new Button("Highest \nStat");
         Button lowestStatButton = new Button("Lowest \nStat");
         Button BSTButton = new Button("BST");
@@ -191,7 +193,7 @@ public class randomPokemon extends Application{
         Button dexEntriesButton = new Button("Pokedex \nEntries");
 
         // add the second column of buttons to the pane
-        buttonColumn2.getChildren().addAll(highestStatButton, lowestStatButton, BSTButton, 
+        buttonColumn2.getChildren().addAll(secondaryTypeButton, highestStatButton, lowestStatButton, BSTButton, 
             abilitiesButton, lastMoveButton, colorButton, shapeButton, dexEntriesButton);
 
         pane.addRow(0, colorMenuButton, new Group(), filterButton, new Group(), againButton);
@@ -592,6 +594,23 @@ public class randomPokemon extends Application{
             }
         };
 
+        EventHandler<ActionEvent> primaryTypeEvent = new EventHandler<ActionEvent>() {
+            public void handle(ActionEvent e) {
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(pokedex.getActivePokemon(i + 1).getPrimaryType());
+                }
+            }
+        };
+        EventHandler<ActionEvent> secondaryTypeEvent = new EventHandler<ActionEvent>() {
+            public void handle(ActionEvent e) {
+                reset(images, attributes, icons);
+                for (int i = 0; i < attributes.size(); i++) {
+                    attributes.get(i).setText(pokedex.getActivePokemon(i + 1).getSecondaryType());
+                }
+            }
+        };
+
         filterButton.setOnAction(filterEvent);
         heightButton.setOnAction(heightEvent);
         weightButton.setOnAction(weightEvent);
@@ -610,6 +629,8 @@ public class randomPokemon extends Application{
         lastMoveButton.setOnAction(lastMoveEvent);
         colorButton.setOnAction(colorEvent);
         shapeButton.setOnAction(shapeEvent);
+        primaryTypeButton.setOnAction(primaryTypeEvent);
+        secondaryTypeButton.setOnAction(secondaryTypeEvent);
 
         Button[] buttons = {
             heightButton,
@@ -629,15 +650,17 @@ public class randomPokemon extends Application{
             lastMoveButton,
             colorButton,
             shapeButton,
-            filterButton
+            filterButton,
+            primaryTypeButton,
+            secondaryTypeButton
         };
 
         //dynamically change the sizes of the buttons and text based on the size of the window
             pane.widthProperty().addListener((obs, oldVal, newVal) -> {
-                Font buttonFont = new Font(newVal.doubleValue()/72);
+                Font buttonFont = new Font(newVal.doubleValue()/85);
                 Font labelFont = new Font(newVal.doubleValue()/45);
                 double width = newVal.doubleValue()/8;
-                double height = newVal.doubleValue()/21;
+                double height = newVal.doubleValue()/23;
 
                 colorMenuButton.setFont(buttonFont);
                 colorMenuButton.setPrefWidth(width);

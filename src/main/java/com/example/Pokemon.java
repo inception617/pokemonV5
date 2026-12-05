@@ -99,6 +99,12 @@ public class Pokemon {
     public String getColor() {
         return this.color;
     }
+    public String getPrimaryType() {
+        return this.type1.typeName;
+    }
+    public String getSecondaryType() {
+        return this.type2.typeName;
+    }
     public String getShape() {
         return this.shape;
     }
@@ -129,30 +135,32 @@ public class Pokemon {
         this.number = Integer.parseInt(attributes[1]);
         this.gen = Integer.parseInt(attributes[2]);
         this.japaneseName = attributes[4];
-        this.species = attributes[5].replace("\"", "");
-        double heightNum = Double.parseDouble(attributes[6]) * 0.328 + .05;                 // convert height from .1 meters to feet and inches
+        this.type1 = new Type(attributes[5]);
+        this.type2 = new Type(attributes[6]);
+        this.species = attributes[7].replace("\"", "");
+        double heightNum = Double.parseDouble(attributes[8]) * 0.328 + .05;                 // convert height from .1 meters to feet and inches
         String feet = String.valueOf((int)(heightNum));   
         String inches = String.valueOf((int)(((heightNum) - (int)(heightNum)) * 12));                           
         this.height = feet + "' " + inches + "\"";
-        this.weight = String.valueOf(Double.parseDouble(attributes[7]) * 0.22) + " lbs";    // convert weight from .1 kilograms to lbls
-        // use replace to remove the quotes that surround certain attributes
-        this.highestStat = attributes[8].replace("\"", "");
-        this.lowestStat = attributes[9].replace("\"", "");
-        this.BST = Integer.parseInt(attributes[10]);
-        this.abilities = attributes[11].replace("\"", "").split(":");
-        this.lastMove = attributes[12].replace("\"", "");
-        this.color = attributes[13];
-        this.shape = attributes[14];
-        this.growthRate = attributes[15];
-        this.eggGroups = attributes[16].split(":");
-        attributes[17] = attributes[17].replace("\"", "");
-        attributes[17] = attributes[17].replace("\\n", "\n");
-        int n = attributes[17].length();
+        this.weight = String.valueOf(Double.parseDouble(attributes[9]) * 0.22) + " lbs";    // convert weight from .1 kilograms to lbls
+        // use replace() to remove the quotes that surround certain attributes
+        this.highestStat = attributes[10].replace("\"", "");
+        this.lowestStat = attributes[11].replace("\"", "");
+        this.BST = Integer.parseInt(attributes[12]);
+        this.abilities = attributes[13].replace("\"", "").split(":");
+        this.lastMove = attributes[14].replace("\"", "");
+        this.color = attributes[15];
+        this.shape = attributes[16];
+        //this.growthRate = attributes[15];
+        this.eggGroups = attributes[17].replace("\"", "").split(":");
+        attributes[18] = attributes[18].replace("\"", "");
+        attributes[18] = attributes[18].replace("\\n", "\n");
+        int n = attributes[18].length();
         int i = 0;
         int maxLineLenght = 80;
         while (i < n) {
                 if ( i + maxLineLenght < n) {
-                    String sub = attributes[17].substring(i, i + maxLineLenght);
+                    String sub = attributes[18].substring(i, i + maxLineLenght);
                     if (sub.contains("\n")) {
                         this.dexEntries += (sub.substring(0, sub.indexOf("\n")+1) + "\t");
                         i += sub.indexOf("\n") + 2;
@@ -166,7 +174,7 @@ public class Pokemon {
 
                 }
                 else {
-                    this.dexEntries += (attributes[17].substring(i));
+                    this.dexEntries += (attributes[18].substring(i));
                     break;
                 }
 

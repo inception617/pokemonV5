@@ -921,14 +921,15 @@ public class Pokedex {
         try {
             BufferedReader fileReader = new BufferedReader(new FileReader(filePath));
             ArrayList<String[]> attributes = new ArrayList<>();
-            // skip the header of the of the csv
+            // skip the header of the csv
             fileReader.readLine();
+
             String line = "";
             int index = 1025;
 
             // load a 2d array with the stats of all pokemon
             while((line = fileReader.readLine()) != null) {
-                attributes.add(line.split(",", 18));
+                attributes.add(line.split(",", 19));
             }
             // initilize the stats of the pokemon in the current pokedex
             for (Pokemon pokemon : activePokedex) {
@@ -936,7 +937,7 @@ public class Pokedex {
                 if (pokemon.getId() < 10000) {
                     pokemon.initStats(attributes.get(pokemon.getId() - 1));
                 }
-                // if its id > 100000 then who knows where it is
+                // if its id > 10000 then who knows where it is
                 else {
                     while (Integer.parseInt(attributes.get(index)[0]) != pokemon.getId()) {
                         index++;

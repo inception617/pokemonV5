@@ -29,7 +29,7 @@ public class Type {
         typeEffectiveness.put("Water", Double.valueOf(1));
 
         switch (typeName) {
-            case "Bug":
+            case "bug":
                 typeEffectiveness.put("Fire", Double.valueOf(2));
                 typeEffectiveness.put("Grass", Double.valueOf(.5));
                 typeEffectiveness.put("Fighting", Double.valueOf(.5));
@@ -39,7 +39,7 @@ public class Type {
 
                 break;
         
-            case "Dark":
+            case "dark":
                 typeEffectiveness.put("Fighting",Double.valueOf(2));
                 typeEffectiveness.put("Psychic",Double.valueOf(0));
                 typeEffectiveness.put("Bug",Double.valueOf(2));
@@ -49,7 +49,7 @@ public class Type {
 
                 break;
 
-            case "Dragon":
+            case "dragon":
                 typeEffectiveness.put("Fire", Double.valueOf(.5));
                 typeEffectiveness.put("Water",Double.valueOf(.5));
                 typeEffectiveness.put("Electric",Double.valueOf(.5));
@@ -60,7 +60,7 @@ public class Type {
 
                 break;
 
-            case "Electric":
+            case "electric":
                 typeEffectiveness.put("Electric",Double.valueOf(.5));
                 typeEffectiveness.put("Flying",Double.valueOf(.5));
                 typeEffectiveness.put("Steel",Double.valueOf(.5));
@@ -68,7 +68,7 @@ public class Type {
 
                 break;
 
-            case "Fairy":
+            case "fairy":
                 typeEffectiveness.put("Dragon",Double.valueOf(0));
                 typeEffectiveness.put("Fighting",Double.valueOf(.5));
                 typeEffectiveness.put("Bug",Double.valueOf(.5));
@@ -78,7 +78,7 @@ public class Type {
 
                 break;
 
-            case "Fighting":
+            case "fighting":
                 typeEffectiveness.put("Bug",Double.valueOf(.5));
                 typeEffectiveness.put("Rock",Double.valueOf(.5));
                 typeEffectiveness.put("Dark",Double.valueOf(.5));
@@ -88,7 +88,7 @@ public class Type {
 
                 break;
 
-            case "Fire":
+            case "fire":
                 typeEffectiveness.put("Fire",Double.valueOf(.5));
                 typeEffectiveness.put("Grass",Double.valueOf(.5));
                 typeEffectiveness.put("Ice",Double.valueOf(.5));
@@ -101,7 +101,7 @@ public class Type {
 
                 break;
 
-            case "Flying":
+            case "flying":
                 typeEffectiveness.put("Ground",Double.valueOf(0));
                 typeEffectiveness.put("Grass",Double.valueOf(.5));
                 typeEffectiveness.put("Fighting",Double.valueOf(.5));
@@ -112,7 +112,7 @@ public class Type {
 
                 break;
 
-            case "Ghost":
+            case "ghost":
                 typeEffectiveness.put("Normal",Double.valueOf(0));
                 typeEffectiveness.put("Fighting",Double.valueOf(0));
                 typeEffectiveness.put("Poison",Double.valueOf(.5));
@@ -122,7 +122,7 @@ public class Type {
 
                 break;
 
-            case "Grass":
+            case "grass":
                 typeEffectiveness.put("Water",Double.valueOf(.5));
                 typeEffectiveness.put("Electric",Double.valueOf(.5));
                 typeEffectiveness.put("Grass",Double.valueOf(.5));
@@ -135,7 +135,7 @@ public class Type {
 
                 break;
 
-            case "Ground":
+            case "ground":
                 typeEffectiveness.put("Electic",Double.valueOf(0));
                 typeEffectiveness.put("Poison",Double.valueOf(.5));
                 typeEffectiveness.put("Rock",Double.valueOf(.5));
@@ -145,7 +145,7 @@ public class Type {
 
                 break;
 
-            case "Ice":
+            case "ice":
                 typeEffectiveness.put("Ice",Double.valueOf(.5));
                 typeEffectiveness.put("Fire",Double.valueOf(2));
                 typeEffectiveness.put("Fighting",Double.valueOf(2));
@@ -154,13 +154,13 @@ public class Type {
 
                 break;
 
-            case "Normal":
+            case "normal":
                 typeEffectiveness.put("Ghost",Double.valueOf(0));
                 typeEffectiveness.put("Fighting",Double.valueOf(2));
 
                 break;
 
-            case "Poison":
+            case "poison":
                 typeEffectiveness.put("Grass",Double.valueOf(.5));
                 typeEffectiveness.put("Fighting",Double.valueOf(.5));
                 typeEffectiveness.put("Poison",Double.valueOf(.5));
@@ -171,7 +171,7 @@ public class Type {
 
                 break;
 
-            case "Psychic":
+            case "psychic":
                 typeEffectiveness.put("Fighting",Double.valueOf(.5));
                 typeEffectiveness.put("Psychic",Double.valueOf(.5));
                 typeEffectiveness.put("Bug",Double.valueOf(2));
@@ -180,7 +180,7 @@ public class Type {
 
                 break;
 
-            case "Rock":
+            case "rock":
                 typeEffectiveness.put("Normal",Double.valueOf(.5));
                 typeEffectiveness.put("Fire",Double.valueOf(.5));
                 typeEffectiveness.put("Poison",Double.valueOf(.5));
@@ -193,7 +193,7 @@ public class Type {
 
                 break;
 
-            case "Steel":
+            case "steel":
                 typeEffectiveness.put("Poison",Double.valueOf(0));
                 typeEffectiveness.put("Normal",Double.valueOf(.5));
                 typeEffectiveness.put("Grass",Double.valueOf(.5));
@@ -211,7 +211,7 @@ public class Type {
 
                 break;
 
-            case "Water":
+            case "water":
                 typeEffectiveness.put("Fire",Double.valueOf(.5));
                 typeEffectiveness.put("Water",Double.valueOf(.5));
                 typeEffectiveness.put("Ice",Double.valueOf(.5));

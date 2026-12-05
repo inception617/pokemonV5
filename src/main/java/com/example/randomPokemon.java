@@ -214,7 +214,7 @@ public class randomPokemon extends Application{
 
                 ArrayList<VBox> filterColumns = new ArrayList<>();
                 // add an VBox for each attribute that can be filtered
-                for (int i = 0; i < 16; i++) {
+                for (int i = 0; i < 17; i++) {
                     filterColumns.add(new VBox(10));
                 }
 
@@ -375,20 +375,69 @@ public class randomPokemon extends Application{
                     eggGroupText, monster, water1, bug, flying, ground, fairy, plant, humanshape, water3, mineral, indeterminate, water2, ditto, dragon, no_eggs);
 
                 // dex entry filters: filter based on the number of pokedx entries
-                Text dexEntriesText = new Text("Number of\n Dex Entries");
+                Text dexEntriesText = new Text("Number of\nDex Entries");
                 Text dexEntriesMinText = new Text("Min");
                 TextField dexEntriesMin = new TextField("0");
                 Text dexEntriesMaxText = new Text("Max");
                 TextField dexEntriesMax = new TextField("30");
                 filterColumns.get(14).getChildren().addAll(dexEntriesText, dexEntriesMinText, dexEntriesMin, dexEntriesMaxText, dexEntriesMax);
 
+                // primary type filters: filter the pokemon based on their primary types
+                Text primaryTypeText = new Text("Primary\nType");
+                CheckBox normalPType = new CheckBox("Normal");
+                CheckBox grassPType = new CheckBox("Grass");
+                CheckBox firePType = new CheckBox("Fire");
+                CheckBox waterPType = new CheckBox("Water");
+                CheckBox electricPType = new CheckBox("Electric");
+                CheckBox bugPType = new CheckBox("Bug");
+                CheckBox flyingPType = new CheckBox("Flying");
+                CheckBox rockPType = new CheckBox("Rock");
+                CheckBox poisonPType = new CheckBox("Poison");
+                CheckBox groundPType = new CheckBox("Ground");
+                CheckBox icePType = new CheckBox("Ice");
+                CheckBox fightingPType = new CheckBox("Fighting");
+                CheckBox psychicPType = new CheckBox("Psychic");
+                CheckBox ghostPType = new CheckBox("Ghost");
+                CheckBox dragonPType = new CheckBox("Dragon");
+                CheckBox darkPType = new CheckBox("Dark");
+                CheckBox steelPType = new CheckBox("Steel");
+                CheckBox fairyPType = new CheckBox("Fairy");
+                filterColumns.get(15).getChildren().addAll( primaryTypeText,
+                    normalPType, grassPType, firePType, waterPType, electricPType, bugPType, flyingPType, rockPType, poisonPType,
+                    groundPType, icePType, fightingPType, psychicPType, ghostPType, dragonPType, darkPType, steelPType, fairyPType
+                );
+                // secondary type filters: filter the pokemon based on their secondary types
+                Text secondaryTypeText = new Text("Secondary\nType");
+                CheckBox normalSType = new CheckBox("Normal");
+                CheckBox grassSType = new CheckBox("Grass");
+                CheckBox fireSType = new CheckBox("Fire");
+                CheckBox waterSType = new CheckBox("Water");
+                CheckBox electricSType = new CheckBox("Electric");
+                CheckBox bugSType = new CheckBox("Bug");
+                CheckBox flyingSType = new CheckBox("Flying");
+                CheckBox rockSType = new CheckBox("Rock");
+                CheckBox poisonSType = new CheckBox("Poison");
+                CheckBox groundSType = new CheckBox("Ground");
+                CheckBox iceSType = new CheckBox("Ice");
+                CheckBox fightingSType = new CheckBox("Fighting");
+                CheckBox psychicSType = new CheckBox("Psychic");
+                CheckBox ghostSType = new CheckBox("Ghost");
+                CheckBox dragonSType = new CheckBox("Dragon");
+                CheckBox darkSType = new CheckBox("Dark");
+                CheckBox steelSType = new CheckBox("Steel");
+                CheckBox fairySType = new CheckBox("Fairy");
+                filterColumns.get(16).getChildren().addAll( secondaryTypeText,
+                    normalSType, grassSType, fireSType, waterSType, electricSType, bugSType, flyingSType, rockSType, poisonSType,
+                    groundSType, iceSType, fightingSType, psychicSType, ghostSType, dragonSType, darkSType, steelSType, fairySType
+                );
+
                 for (int i = 0; i < filterColumns.size(); i++) {
                     filterPane.addColumn(i, filterColumns.get(i));
                 }
 
                 filterPane.widthProperty().addListener((obs, oldVal, newVal) -> {
-                    Font font = new Font(newVal.doubleValue()/100);
-                    double textboxMaxWidth = newVal.doubleValue()/20;
+                    Font font = new Font(newVal.doubleValue()/105);
+                    double textboxMaxWidth = newVal.doubleValue()/30;
 
                     for (VBox filterColumn : filterColumns) {
                         for (Node filterControl : filterColumn.getChildren()) {

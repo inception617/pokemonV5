@@ -953,4 +953,41 @@ public class Pokedex {
 
     }
 
+    // method that filters the current pokedex
+    public void filter(ArrayList<ArrayList<String>> filters) {
+        ArrayList<Pokemon> filteredPokedex = new ArrayList<>();
+
+        for (Pokemon pokemon : gen9Pokedex) {
+            // check that the id matches the filter
+            ArrayList<String> idFilter = filters.get(0);
+            if (idFilter.size() == 1) {
+                if (idFilter.getFirst().equals("Default") &&
+                    pokemon.getId() >= 10000) {
+                        continue;
+                    }
+                else if (idFilter.getFirst().equals("Special") &&
+                    pokemon.getId() < 10000) {
+                        continue;
+                    }
+            }
+
+            // check that the pokedex number metches the filter
+            ArrayList<String> numFilter = filters.get(1);
+            if (numFilter.size() > 0) {
+                int min = Math.min(Integer.parseInt(numFilter.getFirst()), Integer.parseInt(numFilter.getLast()));
+                int max = Math.max(Integer.parseInt(numFilter.getFirst()), Integer.parseInt(numFilter.getLast()));
+                if (pokemon.getNumber() < min || pokemon.getNumber() > max) {
+                    continue;
+                }
+            }
+
+            filteredPokedex.add(pokemon);
+        }
+
+        activePokedex = new Pokemon[filteredPokedex.size()];
+        for (int index = 0; index < activePokedex.length; index++) {
+            activePokedex[index] = filteredPokedex.get(index);
+        }
+    }
+
 }

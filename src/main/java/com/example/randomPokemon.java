@@ -212,6 +212,31 @@ public class randomPokemon extends Application{
                 filterPane.setPrefWidth(pane.widthProperty().doubleValue());
                 filterPane.setPrefHeight(pane.heightProperty().doubleValue());
 
+                // List which holds the current filters for each attribute
+                ArrayList<ArrayList<String>> filters = new ArrayList<>();
+
+                // lists for each attribute's filters
+                ArrayList<String> idFilter = new ArrayList<>();
+                ArrayList<String> numFilter = new ArrayList<>();
+                ArrayList<String> genFilter = new ArrayList<>();
+                ArrayList<String> nameFilter = new ArrayList<>();
+                ArrayList<String> japaneseNameFilter = new ArrayList<>();
+                ArrayList<String> speciesFilter = new ArrayList<>();
+                ArrayList<String> highestStatFilter = new ArrayList<>();
+                ArrayList<String> lowestStatFilter = new ArrayList<>();
+                ArrayList<String> BSTFilter = new ArrayList<>();
+                ArrayList<String> abilityFilter = new ArrayList<>();
+                ArrayList<String> lastMoveFilter = new ArrayList<>();
+                ArrayList<String> colorFilter = new ArrayList<>();
+                ArrayList<String> shapeFilter = new ArrayList<>();
+                ArrayList<String> eggGroupFilter = new ArrayList<>();
+                ArrayList<String> dexEntryFilter = new ArrayList<>();
+                ArrayList<String> primaryTypeFilter = new ArrayList<>();
+                ArrayList<String> secondaryTypeFilter = new ArrayList<>();
+
+                filters.add(idFilter);
+                filters.add(numFilter);
+
                 ArrayList<VBox> filterColumns = new ArrayList<>();
                 // add an VBox for each attribute that can be filtered
                 for (int i = 0; i < 17; i++) {
@@ -222,6 +247,20 @@ public class randomPokemon extends Application{
                 Text idText = new Text("ID\n");
                 CheckBox idDefault = new CheckBox("Default\nform");
                 CheckBox idSpecial = new CheckBox("Special\nform");
+                idDefault.setOnAction(event -> {
+                    if (idDefault.isSelected()) {
+                        idFilter.add("Default");
+                    } else {
+                        idFilter.remove("Default");
+                    }
+                });
+                idSpecial.setOnAction(event -> {
+                    if (idSpecial.isSelected()) {
+                        idFilter.add("Special");
+                    } else {
+                        idFilter.remove("Special");
+                    }
+                });
                 filterColumns.get(0).getChildren().addAll(idText, idDefault, idSpecial);
 
                 // number filters: filters the pokedex numbers to be between min and max values
@@ -431,13 +470,24 @@ public class randomPokemon extends Application{
                     groundSType, iceSType, fightingSType, psychicSType, ghostSType, dragonSType, darkSType, steelSType, fairySType
                 );
 
+                Button applyButton = new Button("Apply");
+                applyButton.setOnAction(event -> {
+                    numFilter.clear();
+                    String numMinValue = numMin.getText();
+                    String numMaxValue = numMax.getText();
+                    numFilter.add(numMinValue);
+                    numFilter.add(numMaxValue);
+                    pokedex.filter(filters);
+                });
+                filterPane.add(applyButton, 17, 0);
+
                 for (int i = 0; i < filterColumns.size(); i++) {
                     filterPane.addColumn(i, filterColumns.get(i));
                 }
 
                 filterPane.widthProperty().addListener((obs, oldVal, newVal) -> {
-                    Font font = new Font(newVal.doubleValue()/105);
-                    double textboxMaxWidth = newVal.doubleValue()/30;
+                    Font font = new Font(newVal.doubleValue()/115);
+                    double textboxMaxWidth = newVal.doubleValue()/33;
 
                     for (VBox filterColumn : filterColumns) {
                         for (Node filterControl : filterColumn.getChildren()) {
@@ -452,6 +502,7 @@ public class randomPokemon extends Application{
                         }
                     }
 
+                    applyButton.setPrefSize(textboxMaxWidth*2, textboxMaxWidth/8);
                 });
                 
                 Scene dexScene = new Scene(filterPane);

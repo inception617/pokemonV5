@@ -21,6 +21,7 @@ public class Pokemon {
     String growthRate = "growth rate";
     String[] eggGroups = new String[2];
     String dexEntries = "\t";
+    int numOfDexEntries = 1;
     Image normalImage;
     Image shinyImage;
     Type type1;
@@ -142,7 +143,7 @@ public class Pokemon {
         String feet = String.valueOf((int)(heightNum));   
         String inches = String.valueOf((int)(((heightNum) - (int)(heightNum)) * 12));                           
         this.height = feet + "' " + inches + "\"";
-        this.weight = String.valueOf(Double.parseDouble(attributes[9]) * 0.22) + " lbs";    // convert weight from .1 kilograms to lbls
+        this.weight = String.valueOf(Double.parseDouble(attributes[9]) * 0.22) + " lbs";    // convert weight from .1 kilograms to lbs
         // use replace() to remove the quotes that surround certain attributes
         this.highestStat = attributes[10].replace("\"", "");
         this.lowestStat = attributes[11].replace("\"", "");
@@ -164,6 +165,7 @@ public class Pokemon {
                     if (sub.contains("\n")) {
                         this.dexEntries += (sub.substring(0, sub.indexOf("\n")+1) + "\t");
                         i += sub.indexOf("\n") + 2;
+                        numOfDexEntries++;
                     }
                     else {
                         String end = sub.substring(sub.length() - 8);

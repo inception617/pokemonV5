@@ -954,7 +954,7 @@ public class Pokedex {
     }
 
     // method that filters the current pokedex
-    public void filter(ArrayList<ArrayList<String>> filters) {
+    public boolean filter(ArrayList<ArrayList<String>> filters) {
         ArrayList<Pokemon> filteredPokedex = new ArrayList<>();
 
         for (Pokemon pokemon : gen9Pokedex) {
@@ -981,13 +981,163 @@ public class Pokedex {
                 }
             }
 
+            // check that the generation matches one of the selected generations
+            ArrayList<String> genFilter = filters.get(2);
+            if (!genFilter.isEmpty() && !genFilter.contains(String.valueOf(pokemon.getGen()))) {
+                continue;
+            }
+
+            // check that the name starts and ends with the specified text
+            ArrayList<String> nameFilter = filters.get(3);
+            String name = pokemon.getName().toLowerCase(Locale.ROOT);
+            String namePrefix = nameFilter.getFirst().toLowerCase(Locale.ROOT);
+            String nameSuffix = nameFilter.getLast().toLowerCase(Locale.ROOT);
+            if ((!namePrefix.isEmpty() && !name.startsWith(namePrefix))
+                    || (!nameSuffix.isEmpty() && !name.endsWith(nameSuffix))) {
+                continue;
+            }
+
+            // check that the Japanese name starts and ends with the specified text
+            ArrayList<String> japaneseNameFilter = filters.get(4);
+            String japaneseName = pokemon.getJapaneseName().toLowerCase(Locale.ROOT);
+            String japaneseNamePrefix = japaneseNameFilter.getFirst().toLowerCase(Locale.ROOT);
+            String japaneseNameSuffix = japaneseNameFilter.getLast().toLowerCase(Locale.ROOT);
+            if ((!japaneseNamePrefix.isEmpty() && !japaneseName.startsWith(japaneseNamePrefix))
+                    || (!japaneseNameSuffix.isEmpty() && !japaneseName.endsWith(japaneseNameSuffix))) {
+                continue;
+            }
+
+            // check that the species starts and ends with the specified text
+            ArrayList<String> speciesFilter = filters.get(5);
+            String species = pokemon.getSpecies().toLowerCase(Locale.ROOT);
+            String speciesSuffixTarget = species.replaceFirst("\\s+pok[eé]mon$", "").trim();
+            String speciesPrefix = speciesFilter.getFirst().toLowerCase(Locale.ROOT);
+            String speciesSuffix = speciesFilter.getLast().toLowerCase(Locale.ROOT);
+            if ((!speciesPrefix.isEmpty() && !species.startsWith(speciesPrefix))
+                    || (!speciesSuffix.isEmpty() && !speciesSuffixTarget.endsWith(speciesSuffix))) {
+                continue;
+            }
+
+            // check that the highest stat matches one of the selected stats
+            ArrayList<String> highestStatFilter = filters.get(6);
+            if (!highestStatFilter.isEmpty() && !highestStatFilter.contains(pokemon.getHighestStat())) {
+                continue;
+            }
+
+            // check that the lowest stat matches one of the selected stats
+            ArrayList<String> lowestStatFilter = filters.get(7);
+            if (!lowestStatFilter.isEmpty() && !lowestStatFilter.contains(pokemon.getLowestStat())) {
+                continue;
+            }
+
+            // check that the base stat total is within the selected range
+            ArrayList<String> BSTFilter = filters.get(8);
+            if (!BSTFilter.isEmpty()) {
+                int min = Math.min(Integer.parseInt(BSTFilter.getFirst()), Integer.parseInt(BSTFilter.getLast()));
+                int max = Math.max(Integer.parseInt(BSTFilter.getFirst()), Integer.parseInt(BSTFilter.getLast()));
+                if (pokemon.getBST() < min || pokemon.getBST() > max) {
+                    continue;
+                }
+            }
+
+            // check that an ability starts and ends with the specified text
+            ArrayList<String> abilityFilter = filters.get(9);
+            String abilityPrefix = abilityFilter.getFirst().toLowerCase(Locale.ROOT);
+            String abilitySuffix = abilityFilter.getLast().toLowerCase(Locale.ROOT);
+            if (!abilityPrefix.isEmpty() || !abilitySuffix.isEmpty()) {
+                boolean matchesAbility = false;
+                for (String ability : pokemon.getAbilities()) {
+                    if (ability == null) {
+                        continue;
+                    }
+                    String normalizedAbility = ability.toLowerCase(Locale.ROOT);
+                    if ((abilityPrefix.isEmpty() || normalizedAbility.startsWith(abilityPrefix))
+                            && (abilitySuffix.isEmpty() || normalizedAbility.endsWith(abilitySuffix))) {
+                        matchesAbility = true;
+                        break;
+                    }
+                }
+                if (!matchesAbility) {
+                    continue;
+                }
+            }
+
+            // check that the last level-up move starts and ends with the specified text
+            ArrayList<String> lastMoveFilter = filters.get(10);
+            String lastMove = pokemon.getLastMove().toLowerCase(Locale.ROOT);
+            String lastMovePrefix = lastMoveFilter.getFirst().toLowerCase(Locale.ROOT);
+            String lastMoveSuffix = lastMoveFilter.getLast().toLowerCase(Locale.ROOT);
+            if ((!lastMovePrefix.isEmpty() && !lastMove.startsWith(lastMovePrefix))
+                    || (!lastMoveSuffix.isEmpty() && !lastMove.endsWith(lastMoveSuffix))) {
+                continue;
+            }
+
+            // check that the color matches one of the selected colors
+            ArrayList<String> colorFilter = filters.get(11);
+            if (!colorFilter.isEmpty() && !colorFilter.contains(pokemon.getColor().toLowerCase(Locale.ROOT))) {
+                continue;
+            }
+
+            // check that the shape matches one of the selected shapes
+            ArrayList<String> shapeFilter = filters.get(12);
+            if (!shapeFilter.isEmpty() && !shapeFilter.contains(pokemon.getShape().toLowerCase(Locale.ROOT))) {
+                continue;
+            }
+
+            // check that an egg group matches one of the selected groups
+            ArrayList<String> eggGroupFilter = filters.get(13);
+            if (!eggGroupFilter.isEmpty()) {
+                boolean matchesEggGroup = false;
+                for (String eggGroup : pokemon.getEggGroups()) {
+                    if (eggGroup != null && eggGroupFilter.contains(eggGroup.toLowerCase(Locale.ROOT))) {
+                        matchesEggGroup = true;
+                        break;
+                    }
+                }
+                if (!matchesEggGroup) {
+                    continue;
+                }
+            }
+
+            // check that the number of dex entries is within the selected range
+            ArrayList<String> dexEntryFilter = filters.get(14);
+            if (!dexEntryFilter.isEmpty()) {
+                int min = Math.min(Integer.parseInt(dexEntryFilter.getFirst()), Integer.parseInt(dexEntryFilter.getLast()));
+                int max = Math.max(Integer.parseInt(dexEntryFilter.getFirst()), Integer.parseInt(dexEntryFilter.getLast()));
+                if (pokemon.numOfDexEntries < min || pokemon.numOfDexEntries > max) {
+                    continue;
+                }
+            }
+
+            // check that the primary type matches one of the selected types
+            ArrayList<String> primaryTypeFilter = filters.get(15);
+            if (!primaryTypeFilter.isEmpty()
+                    && !primaryTypeFilter.contains(pokemon.getPrimaryType().toLowerCase(Locale.ROOT))) {
+                continue;
+            }
+
+            // check that the secondary type matches one of the selected types
+            ArrayList<String> secondaryTypeFilter = filters.get(16);
+            if (!secondaryTypeFilter.isEmpty()
+                    && !secondaryTypeFilter.contains(pokemon.getSecondaryType().toLowerCase(Locale.ROOT))) {
+                continue;
+            }
+
             filteredPokedex.add(pokemon);
         }
 
-        activePokedex = new Pokemon[filteredPokedex.size()];
-        for (int index = 0; index < activePokedex.length; index++) {
-            activePokedex[index] = filteredPokedex.get(index);
+        if (filteredPokedex.size() > 0) {
+            activePokedex = new Pokemon[filteredPokedex.size()];
+            for (int index = 0; index < activePokedex.length; index++) {
+                activePokedex[index] = filteredPokedex.get(index);
+            }
+            return true;
         }
+        else {
+            System.out.println("\nError: No pokemon match the selected filters\n");
+            return false;
+        }
+
     }
 
 }

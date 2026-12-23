@@ -236,6 +236,21 @@ public class randomPokemon extends Application{
 
                 filters.add(idFilter);
                 filters.add(numFilter);
+                filters.add(genFilter);
+                filters.add(nameFilter);
+                filters.add(japaneseNameFilter);
+                filters.add(speciesFilter);
+                filters.add(highestStatFilter);
+                filters.add(lowestStatFilter);
+                filters.add(BSTFilter);
+                filters.add(abilityFilter);
+                filters.add(lastMoveFilter);
+                filters.add(colorFilter);
+                filters.add(shapeFilter);
+                filters.add(eggGroupFilter);
+                filters.add(dexEntryFilter);
+                filters.add(primaryTypeFilter);
+                filters.add(secondaryTypeFilter);
 
                 ArrayList<VBox> filterColumns = new ArrayList<>();
                 // add an VBox for each attribute that can be filtered
@@ -282,6 +297,18 @@ public class randomPokemon extends Application{
                 CheckBox gen7 = new CheckBox("Gen 7");
                 CheckBox gen8 = new CheckBox("Gen 8");
                 CheckBox gen9 = new CheckBox("Gen 9");
+                CheckBox[] genCheckBoxes = {gen1, gen2, gen3, gen4, gen5, gen6, gen7, gen8, gen9};
+                for (int i = 0; i < genCheckBoxes.length; i++) {
+                    int generation = i + 1;
+                    genCheckBoxes[i].setOnAction(event -> {
+                        String generationValue = String.valueOf(generation);
+                        if (genCheckBoxes[generation - 1].isSelected()) {
+                            genFilter.add(generationValue);
+                        } else {
+                            genFilter.remove(generationValue);
+                        }
+                    });
+                }
                 filterColumns.get(2).getChildren().addAll(
                     genText, gen1, gen2, gen3, gen4, gen5, gen6, gen7, gen8, gen9);
 
@@ -319,6 +346,21 @@ public class randomPokemon extends Application{
                 CheckBox highestStat4 = new CheckBox("Special\nAttack");
                 CheckBox highestStat5 = new CheckBox("Special\nDefense");
                 CheckBox highestStat6 = new CheckBox("Speed");
+                CheckBox[] highestStatCheckBoxes = {
+                    highestStat1, highestStat2, highestStat3, highestStat4, highestStat5, highestStat6
+                };
+                String[] highestStatValues = {"HP", "Attack", "Defense", "Special Attack", "Special Defense", "Speed"};
+                for (int i = 0; i < highestStatCheckBoxes.length; i++) {
+                    int statIndex = i;
+                    highestStatCheckBoxes[i].setOnAction(event -> {
+                        String stat = highestStatValues[statIndex];
+                        if (highestStatCheckBoxes[statIndex].isSelected()) {
+                            highestStatFilter.add(stat);
+                        } else {
+                            highestStatFilter.remove(stat);
+                        }
+                    });
+                }
                 filterColumns.get(6).getChildren().addAll(
                     highestStatText, highestStat1, highestStat2, highestStat3, highestStat4, highestStat5, highestStat6);
 
@@ -330,6 +372,20 @@ public class randomPokemon extends Application{
                 CheckBox lowestStat4 = new CheckBox("Special\nAttack");
                 CheckBox lowestStat5 = new CheckBox("Special\nDefense");
                 CheckBox lowestStat6 = new CheckBox("Speed");
+                CheckBox[] lowestStatCheckBoxes = {
+                    lowestStat1, lowestStat2, lowestStat3, lowestStat4, lowestStat5, lowestStat6
+                };
+                for (int i = 0; i < lowestStatCheckBoxes.length; i++) {
+                    int statIndex = i;
+                    lowestStatCheckBoxes[i].setOnAction(event -> {
+                        String stat = highestStatValues[statIndex];
+                        if (lowestStatCheckBoxes[statIndex].isSelected()) {
+                            lowestStatFilter.add(stat);
+                        } else {
+                            lowestStatFilter.remove(stat);
+                        }
+                    });
+                }
                 filterColumns.get(7).getChildren().addAll(
                     lowestStatText, lowestStat1, lowestStat2, lowestStat3, lowestStat4, lowestStat5, lowestStat6);
 
@@ -371,6 +427,19 @@ public class randomPokemon extends Application{
                 CheckBox red = new CheckBox("Red");
                 CheckBox white = new CheckBox("White");
                 CheckBox yellow = new CheckBox("Yellow");
+                CheckBox[] colorCheckBoxes = {black, blue, brown, gray, green, pink, purple, red, white, yellow};
+                String[] colorValues = {"black", "blue", "brown", "gray", "green", "pink", "purple", "red", "white", "yellow"};
+                for (int i = 0; i < colorCheckBoxes.length; i++) {
+                    int colorIndex = i;
+                    colorCheckBoxes[i].setOnAction(event -> {
+                        String color = colorValues[colorIndex];
+                        if (colorCheckBoxes[colorIndex].isSelected()) {
+                            colorFilter.add(color);
+                        } else {
+                            colorFilter.remove(color);
+                        }
+                    });
+                }
                 filterColumns.get(11).getChildren().addAll(
                     colorText, black, blue, brown, gray, green, pink, purple, red, white, yellow);
 
@@ -390,6 +459,25 @@ public class randomPokemon extends Application{
                 CheckBox humanoid = new CheckBox("Humanoid");
                 CheckBox bug_wings = new CheckBox("Bug-wings");
                 CheckBox armor = new CheckBox("Armor");
+                CheckBox[] shapeCheckBoxes = {
+                    ball, squiggle, fish, arms, blob, upright, legs, quadruped, wings, tentacles, heads, humanoid,
+                    bug_wings, armor
+                };
+                String[] shapeValues = {
+                    "ball", "squiggle", "fish", "arms", "blob", "upright", "legs", "quadruped", "wings",
+                    "tentacles", "heads", "humanoid", "bug-wings", "armor"
+                };
+                for (int i = 0; i < shapeCheckBoxes.length; i++) {
+                    int shapeIndex = i;
+                    shapeCheckBoxes[i].setOnAction(event -> {
+                        String shape = shapeValues[shapeIndex];
+                        if (shapeCheckBoxes[shapeIndex].isSelected()) {
+                            shapeFilter.add(shape);
+                        } else {
+                            shapeFilter.remove(shape);
+                        }
+                    });
+                }
                 filterColumns.get(12).getChildren().addAll(
                     shapeText, ball, squiggle, fish, arms, blob, upright, legs, quadruped, wings, tentacles, heads, humanoid, bug_wings, armor);
 
@@ -410,6 +498,25 @@ public class randomPokemon extends Application{
                 CheckBox ditto = new CheckBox("Ditto");
                 CheckBox dragon = new CheckBox("Dragon");
                 CheckBox no_eggs = new CheckBox("No-eggs");
+                CheckBox[] eggGroupCheckBoxes = {
+                    monster, water1, bug, flying, ground, fairy, plant, humanshape, water3, mineral, indeterminate,
+                    water2, ditto, dragon, no_eggs
+                };
+                String[] eggGroupValues = {
+                    "monster", "water1", "bug", "flying", "ground", "fairy", "plant", "humanshape", "water3",
+                    "mineral", "indeterminate", "water2", "ditto", "dragon", "no-eggs"
+                };
+                for (int i = 0; i < eggGroupCheckBoxes.length; i++) {
+                    int eggGroupIndex = i;
+                    eggGroupCheckBoxes[i].setOnAction(event -> {
+                        String eggGroup = eggGroupValues[eggGroupIndex];
+                        if (eggGroupCheckBoxes[eggGroupIndex].isSelected()) {
+                            eggGroupFilter.add(eggGroup);
+                        } else {
+                            eggGroupFilter.remove(eggGroup);
+                        }
+                    });
+                }
                 filterColumns.get(13).getChildren().addAll(
                     eggGroupText, monster, water1, bug, flying, ground, fairy, plant, humanshape, water3, mineral, indeterminate, water2, ditto, dragon, no_eggs);
 
@@ -441,6 +548,26 @@ public class randomPokemon extends Application{
                 CheckBox darkPType = new CheckBox("Dark");
                 CheckBox steelPType = new CheckBox("Steel");
                 CheckBox fairyPType = new CheckBox("Fairy");
+                CheckBox[] primaryTypeCheckBoxes = {
+                    normalPType, grassPType, firePType, waterPType, electricPType, bugPType, flyingPType, rockPType,
+                    poisonPType, groundPType, icePType, fightingPType, psychicPType, ghostPType, dragonPType, darkPType,
+                    steelPType, fairyPType
+                };
+                String[] primaryTypeValues = {
+                    "normal", "grass", "fire", "water", "electric", "bug", "flying", "rock", "poison", "ground",
+                    "ice", "fighting", "psychic", "ghost", "dragon", "dark", "steel", "fairy"
+                };
+                for (int i = 0; i < primaryTypeCheckBoxes.length; i++) {
+                    int typeIndex = i;
+                    primaryTypeCheckBoxes[i].setOnAction(event -> {
+                        String type = primaryTypeValues[typeIndex];
+                        if (primaryTypeCheckBoxes[typeIndex].isSelected()) {
+                            primaryTypeFilter.add(type);
+                        } else {
+                            primaryTypeFilter.remove(type);
+                        }
+                    });
+                }
                 filterColumns.get(15).getChildren().addAll( primaryTypeText,
                     normalPType, grassPType, firePType, waterPType, electricPType, bugPType, flyingPType, rockPType, poisonPType,
                     groundPType, icePType, fightingPType, psychicPType, ghostPType, dragonPType, darkPType, steelPType, fairyPType
@@ -465,6 +592,22 @@ public class randomPokemon extends Application{
                 CheckBox darkSType = new CheckBox("Dark");
                 CheckBox steelSType = new CheckBox("Steel");
                 CheckBox fairySType = new CheckBox("Fairy");
+                CheckBox[] secondaryTypeCheckBoxes = {
+                    normalSType, grassSType, fireSType, waterSType, electricSType, bugSType, flyingSType, rockSType,
+                    poisonSType, groundSType, iceSType, fightingSType, psychicSType, ghostSType, dragonSType, darkSType,
+                    steelSType, fairySType
+                };
+                for (int i = 0; i < secondaryTypeCheckBoxes.length; i++) {
+                    int typeIndex = i;
+                    secondaryTypeCheckBoxes[i].setOnAction(event -> {
+                        String type = primaryTypeValues[typeIndex];
+                        if (secondaryTypeCheckBoxes[typeIndex].isSelected()) {
+                            secondaryTypeFilter.add(type);
+                        } else {
+                            secondaryTypeFilter.remove(type);
+                        }
+                    });
+                }
                 filterColumns.get(16).getChildren().addAll( secondaryTypeText,
                     normalSType, grassSType, fireSType, waterSType, electricSType, bugSType, flyingSType, rockSType, poisonSType,
                     groundSType, iceSType, fightingSType, psychicSType, ghostSType, dragonSType, darkSType, steelSType, fairySType
@@ -477,7 +620,31 @@ public class randomPokemon extends Application{
                     String numMaxValue = numMax.getText();
                     numFilter.add(numMinValue);
                     numFilter.add(numMaxValue);
-                    pokedex.filter(filters);
+                    nameFilter.clear();
+                    nameFilter.add(namePrefix.getText());
+                    nameFilter.add(nameSuffix.getText());
+                    japaneseNameFilter.clear();
+                    japaneseNameFilter.add(JapaneseNamePrefix.getText());
+                    japaneseNameFilter.add(JapaneseNameSuffix.getText());
+                    speciesFilter.clear();
+                    speciesFilter.add(speciesPrefix.getText());
+                    speciesFilter.add(speciesSuffix.getText());
+                    BSTFilter.clear();
+                    BSTFilter.add(BSTMin.getText());
+                    BSTFilter.add(BSTMax.getText());
+                    abilityFilter.clear();
+                    abilityFilter.add(abliityPrefix.getText());
+                    abilityFilter.add(abliitySuffix.getText());
+                    lastMoveFilter.clear();
+                    lastMoveFilter.add(lastMovePrefix.getText());
+                    lastMoveFilter.add(lastMoveSuffix.getText());
+                    dexEntryFilter.clear();
+                    dexEntryFilter.add(dexEntriesMin.getText());
+                    dexEntryFilter.add(dexEntriesMax.getText());
+                    if (pokedex.filter(filters)) {
+                        filterStage.close();
+                        againButton.fire();
+                    }
                 });
                 filterPane.add(applyButton, 17, 0);
 

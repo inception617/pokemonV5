@@ -207,8 +207,8 @@ public class randomPokemon extends Application{
                 reset(images, attributes, icons);
                 Stage filterStage = new Stage();
                 GridPane filterPane = new GridPane();
-                filterPane.hgapProperty().bind(filterPane.widthProperty().divide(100));
-                filterPane.setPadding(new Insets(15));
+                filterPane.hgapProperty().bind(filterPane.widthProperty().divide(75));
+                filterPane.setPadding(new Insets(25));
                 filterPane.setPrefWidth(pane.widthProperty().doubleValue());
                 filterPane.setPrefHeight(pane.heightProperty().doubleValue());
 
@@ -254,8 +254,8 @@ public class randomPokemon extends Application{
 
                 ArrayList<VBox> filterColumns = new ArrayList<>();
                 // add an VBox for each attribute that can be filtered
-                for (int i = 0; i < 17; i++) {
-                    filterColumns.add(new VBox(10));
+                for (int i = 0; i < 14; i++) {
+                    filterColumns.add(new VBox(11));
                 }
 
                 // id filters: filter pokemon ids to only show default or special forms
@@ -284,33 +284,9 @@ public class randomPokemon extends Application{
                 TextField numMin = new TextField("0");
                 Text numMaxText = new Text("Max");
                 TextField numMax = new TextField("1030");
-                filterColumns.get(1).getChildren().addAll(numText, numMinText, numMin, numMaxText, numMax);
-
-                // gen filters: allows the user to specify what gen(s) the pokemon are in
-                Text genText = new Text("Generation\n");
-                CheckBox gen1 = new CheckBox("Gen 1");
-                CheckBox gen2 = new CheckBox("Gen 2");
-                CheckBox gen3 = new CheckBox("Gen 3");
-                CheckBox gen4 = new CheckBox("Gen 4");
-                CheckBox gen5 = new CheckBox("Gen 5");
-                CheckBox gen6 = new CheckBox("Gen 6");
-                CheckBox gen7 = new CheckBox("Gen 7");
-                CheckBox gen8 = new CheckBox("Gen 8");
-                CheckBox gen9 = new CheckBox("Gen 9");
-                CheckBox[] genCheckBoxes = {gen1, gen2, gen3, gen4, gen5, gen6, gen7, gen8, gen9};
-                for (int i = 0; i < genCheckBoxes.length; i++) {
-                    int generation = i + 1;
-                    genCheckBoxes[i].setOnAction(event -> {
-                        String generationValue = String.valueOf(generation);
-                        if (genCheckBoxes[generation - 1].isSelected()) {
-                            genFilter.add(generationValue);
-                        } else {
-                            genFilter.remove(generationValue);
-                        }
-                    });
-                }
-                filterColumns.get(2).getChildren().addAll(
-                    genText, gen1, gen2, gen3, gen4, gen5, gen6, gen7, gen8, gen9);
+                Region numSpacer = new Region();
+                numSpacer.minHeightProperty().bind(filterPane.widthProperty().divide(8));
+                filterColumns.get(0).getChildren().addAll(numSpacer, numText, numMinText, numMin, numMaxText, numMax);
 
                 // name filters: filter the beginning and/or end of a name to include a substring
                 Text nameText = new Text("Name\n");
@@ -318,7 +294,7 @@ public class randomPokemon extends Application{
                 TextField namePrefix = new TextField();
                 Text nameSuffixText = new Text("Ends with");
                 TextField nameSuffix = new TextField();
-                filterColumns.get(3).getChildren().addAll(nameText, namepreixText, namePrefix, nameSuffixText, nameSuffix);
+                filterColumns.get(1).getChildren().addAll(nameText, namepreixText, namePrefix, nameSuffixText, nameSuffix);
 
                 // Japanese name filters: filter the beginning and/or end of a name to include a substring
                 Text JapaneseNameText = new Text("Japanese\nName");
@@ -326,7 +302,7 @@ public class randomPokemon extends Application{
                 TextField JapaneseNamePrefix = new TextField();
                 Text JapaneseNameSuffixText = new Text("Ends with");
                 TextField JapaneseNameSuffix = new TextField();
-                filterColumns.get(4).getChildren().addAll(
+                filterColumns.get(2).getChildren().addAll(
                     JapaneseNameText, JapaneseNamepreixText, JapaneseNamePrefix, JapaneseNameSuffixText, JapaneseNameSuffix);
 
                 // species filters: filter the baginning and/or end of a species to include a substring
@@ -335,8 +311,40 @@ public class randomPokemon extends Application{
                 TextField speciesPrefix = new TextField();
                 Text speciesSuffixText = new Text("Ends with");
                 TextField speciesSuffix = new TextField();
-                filterColumns.get(5).getChildren().addAll(
+                filterColumns.get(3).getChildren().addAll(
                     speciesText, speciespreixText, speciesPrefix, speciesSuffixText, speciesSuffix);
+
+                // BST filters: filters BST to be between min and max values
+                Text BSTText = new Text("BST\n");
+                Text BSTMinText = new Text("Min");
+                TextField BSTMin = new TextField("0");
+                Text BSTMaxText = new Text("Max");
+                TextField BSTMax = new TextField("1000");
+                Region BSTSpacer = new Region();
+                BSTSpacer.minHeightProperty().bind(filterPane.widthProperty().divide(10));
+                filterColumns.get(1).getChildren().addAll(BSTSpacer, BSTText, BSTMinText, BSTMin, BSTMaxText, BSTMax);
+
+                // abilities filters: filter the beginning and/or end of any ability to include a substring
+                Text abliityText = new Text("Abliity\n");
+                Text abliitypreixText = new Text("Sarts with");
+                TextField abliityPrefix = new TextField();
+                Text abliitySuffixText = new Text("Ends with");
+                TextField abliitySuffix = new TextField();
+                Region abilitySpacer = new Region();
+                abilitySpacer.minHeightProperty().bind(filterPane.widthProperty().divide(10));
+                filterColumns.get(2).getChildren().addAll(
+                    abilitySpacer, abliityText, abliitypreixText, abliityPrefix, abliitySuffixText, abliitySuffix);
+
+                // last move filters: filter the beginning and/or end of the last move to include a substring
+                Text lastMoveText = new Text("Last Level\nUp Move");
+                Text lastMovepreixText = new Text("Sarts with");
+                TextField lastMovePrefix = new TextField();
+                Text lastMoveSuffixText = new Text("Ends with");
+                TextField lastMoveSuffix = new TextField();
+                Region lastMoveSpacer = new Region();
+                lastMoveSpacer.minHeightProperty().bind(filterPane.widthProperty().divide(10));
+                filterColumns.get(3).getChildren().addAll(
+                    lastMoveSpacer, lastMoveText, lastMovepreixText, lastMovePrefix, lastMoveSuffixText, lastMoveSuffix);
 
                 // highest stat filters: allows the user to specify what the pokemon's highest stat is
                 Text highestStatText = new Text("Highest Stat\n");
@@ -361,7 +369,7 @@ public class randomPokemon extends Application{
                         }
                     });
                 }
-                filterColumns.get(6).getChildren().addAll(
+                filterColumns.get(4).getChildren().addAll(
                     highestStatText, highestStat1, highestStat2, highestStat3, highestStat4, highestStat5, highestStat6);
 
                 // lowest stat filters: allows the user to specify what the pokemon's lowest stat is
@@ -386,34 +394,34 @@ public class randomPokemon extends Application{
                         }
                     });
                 }
-                filterColumns.get(7).getChildren().addAll(
+                filterColumns.get(5).getChildren().addAll(
                     lowestStatText, lowestStat1, lowestStat2, lowestStat3, lowestStat4, lowestStat5, lowestStat6);
 
-                // BST filters: filters BST to be between min and max values
-                Text BSTText = new Text("BST\n");
-                Text BSTMinText = new Text("Min");
-                TextField BSTMin = new TextField("0");
-                Text BSTMaxText = new Text("Max");
-                TextField BSTMax = new TextField("1000");
-                filterColumns.get(8).getChildren().addAll(BSTText, BSTMinText, BSTMin, BSTMaxText, BSTMax);
-
-                // abilities filters: filter the beginning and/or end of any ability to include a substring
-                Text abliityText = new Text("Abliity\n");
-                Text abliitypreixText = new Text("Sarts with");
-                TextField abliityPrefix = new TextField();
-                Text abliitySuffixText = new Text("Ends with");
-                TextField abliitySuffix = new TextField();
-                filterColumns.get(9).getChildren().addAll(
-                    abliityText, abliitypreixText, abliityPrefix, abliitySuffixText, abliitySuffix);
-
-                // last move filters: filter the beginning and/or end of the last move to include a substring
-                Text lastMoveText = new Text("Last Level\nUp Move");
-                Text lastMovepreixText = new Text("Sarts with");
-                TextField lastMovePrefix = new TextField();
-                Text lastMoveSuffixText = new Text("Ends with");
-                TextField lastMoveSuffix = new TextField();
-                filterColumns.get(10).getChildren().addAll(
-                    lastMoveText, lastMovepreixText, lastMovePrefix, lastMoveSuffixText, lastMoveSuffix);
+                // gen filters: allows the user to specify what gen(s) the pokemon are in
+                Text genText = new Text("Generation\n");
+                CheckBox gen1 = new CheckBox("Gen 1");
+                CheckBox gen2 = new CheckBox("Gen 2");
+                CheckBox gen3 = new CheckBox("Gen 3");
+                CheckBox gen4 = new CheckBox("Gen 4");
+                CheckBox gen5 = new CheckBox("Gen 5");
+                CheckBox gen6 = new CheckBox("Gen 6");
+                CheckBox gen7 = new CheckBox("Gen 7");
+                CheckBox gen8 = new CheckBox("Gen 8");
+                CheckBox gen9 = new CheckBox("Gen 9");
+                CheckBox[] genCheckBoxes = {gen1, gen2, gen3, gen4, gen5, gen6, gen7, gen8, gen9};
+                for (int i = 0; i < genCheckBoxes.length; i++) {
+                    int generation = i + 1;
+                    genCheckBoxes[i].setOnAction(event -> {
+                        String generationValue = String.valueOf(generation);
+                        if (genCheckBoxes[generation - 1].isSelected()) {
+                            genFilter.add(generationValue);
+                        } else {
+                            genFilter.remove(generationValue);
+                        }
+                    });
+                }
+                filterColumns.get(6).getChildren().addAll(
+                    genText, gen1, gen2, gen3, gen4, gen5, gen6, gen7, gen8, gen9);
 
                 // color filters: allows the user to specify what the pokemon's color is
                 Text colorText = new Text("Color\n");
@@ -440,7 +448,7 @@ public class randomPokemon extends Application{
                         }
                     });
                 }
-                filterColumns.get(11).getChildren().addAll(
+                filterColumns.get(7).getChildren().addAll(
                     colorText, black, blue, brown, gray, green, pink, purple, red, white, yellow);
 
                 // shape filters: allows the user to specify what the pokemon's shape is
@@ -478,7 +486,7 @@ public class randomPokemon extends Application{
                         }
                     });
                 }
-                filterColumns.get(12).getChildren().addAll(
+                filterColumns.get(8).getChildren().addAll(
                     shapeText, ball, squiggle, fish, arms, blob, upright, legs, quadruped, wings, tentacles, heads, humanoid, bug_wings, armor);
 
                 // egg group filters: allows the user to specify what one of the pokemon's egg group is
@@ -517,16 +525,8 @@ public class randomPokemon extends Application{
                         }
                     });
                 }
-                filterColumns.get(13).getChildren().addAll(
+                filterColumns.get(9).getChildren().addAll(
                     eggGroupText, monster, water1, bug, flying, ground, fairy, plant, humanshape, water3, mineral, indeterminate, water2, ditto, dragon, no_eggs);
-
-                // dex entry filters: filter based on the number of pokedx entries
-                Text dexEntriesText = new Text("Number of\nDex Entries");
-                Text dexEntriesMinText = new Text("Min");
-                TextField dexEntriesMin = new TextField("0");
-                Text dexEntriesMaxText = new Text("Max");
-                TextField dexEntriesMax = new TextField("30");
-                filterColumns.get(14).getChildren().addAll(dexEntriesText, dexEntriesMinText, dexEntriesMin, dexEntriesMaxText, dexEntriesMax);
 
                 // primary type filters: filter the pokemon based on their primary types
                 Text primaryTypeText = new Text("Primary\nType");
@@ -568,10 +568,11 @@ public class randomPokemon extends Application{
                         }
                     });
                 }
-                filterColumns.get(15).getChildren().addAll( primaryTypeText,
+                filterColumns.get(11).getChildren().addAll( primaryTypeText,
                     normalPType, grassPType, firePType, waterPType, electricPType, bugPType, flyingPType, rockPType, poisonPType,
                     groundPType, icePType, fightingPType, psychicPType, ghostPType, dragonPType, darkPType, steelPType, fairyPType
                 );
+
                 // secondary type filters: filter the pokemon based on their secondary types
                 Text secondaryTypeText = new Text("Secondary\nType");
                 CheckBox normalSType = new CheckBox("Normal");
@@ -608,10 +609,20 @@ public class randomPokemon extends Application{
                         }
                     });
                 }
-                filterColumns.get(16).getChildren().addAll( secondaryTypeText,
+                filterColumns.get(12).getChildren().addAll( secondaryTypeText,
                     normalSType, grassSType, fireSType, waterSType, electricSType, bugSType, flyingSType, rockSType, poisonSType,
                     groundSType, iceSType, fightingSType, psychicSType, ghostSType, dragonSType, darkSType, steelSType, fairySType
                 );
+
+                // dex entry filters: filter based on the number of pokedx entries
+                Text dexEntriesText = new Text("Number of\nDex Entries");
+                Text dexEntriesMinText = new Text("Min");
+                TextField dexEntriesMin = new TextField("0");
+                Text dexEntriesMaxText = new Text("Max");
+                TextField dexEntriesMax = new TextField("30");
+                Region applySpacer = new Region();
+                applySpacer.minHeightProperty().bind(filterPane.heightProperty().divide(10));
+                filterColumns.get(13).getChildren().addAll(dexEntriesText, dexEntriesMinText, dexEntriesMin, dexEntriesMaxText, dexEntriesMax, applySpacer);
 
                 Button applyButton = new Button("Apply");
                 applyButton.setOnAction(event -> {
@@ -646,15 +657,15 @@ public class randomPokemon extends Application{
                         againButton.fire();
                     }
                 });
-                filterPane.add(applyButton, 17, 0);
+                filterColumns.get(13).getChildren().add(applyButton);
 
                 for (int i = 0; i < filterColumns.size(); i++) {
                     filterPane.addColumn(i, filterColumns.get(i));
                 }
 
                 filterPane.widthProperty().addListener((obs, oldVal, newVal) -> {
-                    Font font = new Font(newVal.doubleValue()/115);
-                    double textboxMaxWidth = newVal.doubleValue()/33;
+                    Font font = new Font(newVal.doubleValue()/90);
+                    double textboxMaxWidth = newVal.doubleValue()/25;
 
                     for (VBox filterColumn : filterColumns) {
                         for (Node filterControl : filterColumn.getChildren()) {
@@ -670,6 +681,7 @@ public class randomPokemon extends Application{
                     }
 
                     applyButton.setPrefSize(textboxMaxWidth*2, textboxMaxWidth/8);
+                    applyButton.setFont(font);
                 });
                 
                 Scene dexScene = new Scene(filterPane);
@@ -922,7 +934,7 @@ public class randomPokemon extends Application{
             secondaryTypeButton
         };
 
-        //dynamically change the sizes of the buttons and text based on the size of the window
+        // dynamically change the sizes of the buttons and text based on the size of the window
             pane.widthProperty().addListener((obs, oldVal, newVal) -> {
                 Font buttonFont = new Font(newVal.doubleValue()/85);
                 Font labelFont = new Font(newVal.doubleValue()/45);

@@ -211,6 +211,7 @@ public class randomPokemon extends Application{
                 filterPane.setPadding(new Insets(25));
                 filterPane.setPrefWidth(pane.widthProperty().doubleValue());
                 filterPane.setPrefHeight(pane.heightProperty().doubleValue());
+                filterPane.setBackground(pane.getBackground());
 
                 // List which holds the current filters for each attribute
                 ArrayList<ArrayList<String>> filters = new ArrayList<>();
@@ -671,8 +672,10 @@ public class randomPokemon extends Application{
                         for (Node filterControl : filterColumn.getChildren()) {
                             if (filterControl instanceof Text text) {
                                 text.setFont(font);
+                                text.setFill(attributes.getFirst().getFill());
                             } else if (filterControl instanceof CheckBox checkBox) {
                                 checkBox.setFont(font);
+                                checkBox.setTextFill(attributes.getFirst().getFill());
                             } else if (filterControl instanceof TextField textField) {
                                 textField.setFont(font);
                                 textField.setMaxWidth(textboxMaxWidth);
@@ -758,6 +761,7 @@ public class randomPokemon extends Application{
                 Pane dexPane = new Pane();
                 dexPane.setPrefWidth(pane.widthProperty().doubleValue());
                 dexPane.setPrefHeight(pane.heightProperty().doubleValue());
+                dexPane.setBackground(pane.getBackground());
                 HBox dexHBox = new HBox(5);
                 dexHBox.setPadding(new Insets(10));
                 VBox dexCoulmn1 = new VBox();
@@ -769,8 +773,10 @@ public class randomPokemon extends Application{
 
                 for (int i = 0; i < 3; i++) {
                 dexEntries[i] = new Text(pokedex.getActivePokemon(i + 1).getDexEntries());
+                dexEntries[i].setFill(attributes.getFirst().getFill());
                 Text name = new Text(pokedex.getActivePokemon(i + 1).getName());
                 name.setFont(new Font(20));
+                name.setFill(attributes.getFirst().getFill());
                 VBox column = (VBox)dexHBox.getChildren().get(i);
                 column.getChildren().add(name);
                 column.getChildren().add(dexEntries[i]);
